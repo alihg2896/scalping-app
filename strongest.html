@@ -1,13 +1,110 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الأقوى — إشارات ورقية</title>
-<style>body{font-family:sans-serif;margin:16px;line-height:1.7}
-table{border-collapse:collapse;width:100%;font-size:14px}
-td,th{border:1px solid #888;padding:6px;text-align:center}</style></head>
-<body><h2>الأقوى — إشارات ورقية للمراقبة</h2>
-<p>بدأ السجل: 2026-12-15 16:17 بتوقيت بغداد. مراقبة 7–10 أيام. ورقي فقط، لا تنفيذ ولا مال حقيقي.</p>
-<p>السجل الحي: مفتوحة 0، ربح 0، خسارة 0. آخر تحديث: 2026-12-15 17:20 بغداد.</p>
-<p>كل الأزواج الرئيسية والثانوية، الذهب بره. وقف وهدف من بنية الصفقة، الهدف يساوي الوقف، ثابتان من الولادة، والوقف بين دولار ونص وخمسة دولارات بلوت 0.01. لا بيات: تُغلق بنهاية يومها إن لم تصل.</p>
-<table><tr><th>الوقت (بغداد)</th><th>الزوج</th><th>الاتجاه</th><th>الدخول</th>
-<th>الوقف</th><th>الهدف</th><th>الحالة</th></tr><tr><td colspan="7">لا إشارة بعد — الصيغة قليلة الصفقات، صفقة كل 8 أيام تقريباً بالفحص القديم، فقد تمر أيام بلا إشارة.</td></tr></table>
-</body></html>
+<title>الأقوى — روبوت الإشارات</title>
+<style>
+*{box-sizing:border-box}body{font-family:sans-serif;margin:0;background:#0e1420;color:#eef2f8;line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px;background:#16203a;position:sticky;top:0}
+h1{font-size:24px;margin:0}.sub{color:#9fb3d1;font-size:13px}
+.bell{background:#22345c;color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:22px}
+.bell.off{opacity:.45}
+main{padding:14px;max-width:760px;margin:auto}
+.card{background:#182440;border:1px solid #2a3d66;border-radius:16px;padding:16px;margin-bottom:14px}
+.status{font-size:20px;font-weight:700}.ok{color:#4ade80}
+.stats{display:flex;gap:10px}.stat{flex:1;background:#101a30;border-radius:12px;padding:10px;text-align:center}
+.stat b{font-size:22px;display:block}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:9px}
+.pair{display:flex;justify-content:space-between;align-items:center;background:#101a30;border:1px solid #2a3d66;border-radius:12px;padding:10px}
+.pair small{color:#9fb3d1;display:block}
+.sw{width:46px;height:26px;border-radius:20px;background:#3a4a6b;border:0;position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:#16a34a}.sw.on:after{transform:translateX(-20px)}
+.sig{background:#101a30;border:1px solid #2a3d66;border-radius:14px;padding:13px;margin-bottom:10px}
+.sig h3{margin:0 0 4px;font-size:19px}.buy{color:#4ade80}.sell{color:#f87171}
+.line{display:flex;justify-content:space-between;border-top:1px solid #24365c;padding:5px 0}
+.muted{color:#9fb3d1;font-size:13px}.empty{text-align:center;color:#9fb3d1;padding:22px}
+button.act{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-size:16px;width:100%}
+</style></head><body>
+<header><div><h1>الأقوى</h1><div class="sub">روبوت إشارات ورقية للمراقبة</div></div>
+<button id="bell" class="bell" title="الإشعارات">🔔</button></header>
+<main>
+<section class="card"><div class="status">الروبوت: <span class="ok">يشتغل ويراقب</span></div>
+<p class="muted" id="meta">جارٍ جلب السجل…</p>
+<div class="stats">
+<div class="stat"><b id="open">0</b>مفتوحة</div>
+<div class="stat"><b id="wins">0</b>ربح</div>
+<div class="stat"><b id="losses">0</b>خسارة</div>
+</div>
+<p class="muted">وقف وهدف ثابتان من بنية الصفقة، الهدف يساوي الوقف، والوقف بين دولار ونص وخمسة دولارات بلوت 0.01. ما تبات: تُغلق بنهاية يومها إن لم تصل. الذهب بره لحد ما يكبر الحساب.</p>
+</section>
+<section class="card"><h2>آخر إشارة</h2><div id="latest"><div class="empty">لا إشارة بعد — صفقاتها قليلة، فقد تمر أيام بلا إشارة.</div></div></section>
+<section class="card"><h2>الأزواج</h2>
+<p class="muted">كل الأزواج الرئيسية والثانوية بدون استثناء. فعّل أو أوقف أي زوج؛ الإيقاف يخفي إشاراته وإشعاراته عندك.</p>
+<div class="pairs" id="pairs"></div></section>
+<section class="card"><h2>الإشعارات</h2>
+<p class="muted" id="notifState"></p>
+<button class="act" id="notifBtn">تفعيل إشعارات الإشارات</button></section>
+<section class="card"><h2>سجل الإشارات</h2><div id="log"><div class="empty">لا إشارة بعد.</div></div></section>
+</main>
+<script>
+const PAIRS=[["EURUSD","رئيسي"],["GBPUSD","رئيسي"],["USDJPY","رئيسي"],["AUDUSD","رئيسي"],["NZDUSD","رئيسي"],["USDCHF","رئيسي"],["USDCAD","رئيسي"],["EURGBP","ثانوي"],["EURJPY","ثانوي"],["GBPJPY","ثانوي"],["AUDJPY","ثانوي"],["EURCHF","ثانوي"],["EURAUD","ثانوي"],["EURCAD","ثانوي"],["GBPAUD","ثانوي"]];
+let enabled={}; try{enabled=JSON.parse(localStorage.getItem("strongest_pairs")||"{}")}catch(e){}
+PAIRS.forEach(([p])=>{if(enabled[p]===undefined)enabled[p]=true});
+let notif=localStorage.getItem("strongest_notif")!=="0";
+let lastSeen=localStorage.getItem("strongest_last")||"";
+const $=id=>document.getElementById(id);
+function fmtPair(p){return p.slice(0,3)+"/"+p.slice(3)}
+function fmtTime(ts){return new Date(ts*1000).toLocaleString("ar-IQ",{timeZone:"Asia/Baghdad",hour12:false})}
+function renderPairs(){
+ $("pairs").innerHTML=PAIRS.map(([p,k])=>`<div class="pair"><div><b>${fmtPair(p)}</b><small>${k}</small></div><button class="sw ${enabled[p]?"on":""}" data-p="${p}" aria-label="${p}"></button></div>`).join("");
+ document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{enabled[b.dataset.p]=!enabled[b.dataset.p];localStorage.setItem("strongest_pairs",JSON.stringify(enabled));renderPairs();load(false)});
+}
+function sigHtml(s){
+ const dir=s.sign>0?"شراء":"بيع", cls=s.sign>0?"buy":"sell";
+ const st=s.status==="open"?"مفتوحة":s.status==="win"?"ربح — وصل الهدف":"خسارة"+(s.why==="dayclose"?" (إغلاق نهاية اليوم)":s.why==="sl"?" (ضرب الوقف)":"");
+ const dec=s.pair.includes("JPY")?3:5;
+ return `<div class="sig"><div class="muted">${fmtTime(s.ts)} بغداد</div><h3>${fmtPair(s.pair)} — <span class="${cls}">${dir}</span></h3>
+ <div class="line"><span>الدخول</span><b>${s.entry.toFixed(dec)}</b></div>
+ <div class="line"><span>الوقف</span><b>${s.stop.toFixed(dec)}</b></div>
+ <div class="line"><span>الهدف</span><b>${s.target.toFixed(dec)}</b></div>
+ <div class="line"><span>الحالة</span><b>${st}</b></div></div>`;
+}
+function notify(s){
+ const title="إشارة الأقوى — "+fmtPair(s.pair)+" "+(s.sign>0?"شراء":"بيع");
+ const body="الدخول "+s.entry+" | الوقف "+s.stop+" | الهدف "+s.target;
+ if(window.Android&&Android.notify){Android.notify(title,body);return}
+ if("Notification" in window&&Notification.permission==="granted")new Notification(title,{body});
+}
+async function load(announce=true){
+ let st=null;
+ for(const u of ["strongest_state.json?t="+Date.now(),"https://alihg2896.github.io/scalping-app/strongest_state.json?t="+Date.now()]){
+  try{const r=await fetch(u,{cache:"no-store"});if(r.ok){st=await r.json();break}}catch(e){}
+ }
+ if(!st){$("meta").textContent="تعذر جلب السجل هسه، أعيد المحاولة تلقائياً.";return}
+ const sigs=(st.signals||[]).filter(s=>enabled[s.pair]);
+ $("open").textContent=sigs.filter(s=>s.status==="open").length;
+ $("wins").textContent=sigs.filter(s=>s.status==="win").length;
+ $("losses").textContent=sigs.filter(s=>s.status==="loss").length;
+ $("meta").textContent="بدأ السجل "+fmtTime(st.live_from)+" بغداد. آخر تحديث "+fmtTime(st.last_run)+" بغداد. ورقي فقط، لا تنفيذ ولا مال حقيقي.";
+ $("latest").innerHTML=sigs.length?sigHtml(sigs[sigs.length-1]):'<div class="empty">لا إشارة بعد — صفقاتها قليلة، فقد تمر أيام بلا إشارة.</div>';
+ $("log").innerHTML=sigs.length?[...sigs].reverse().map(sigHtml).join(""):'<div class="empty">لا إشارة بعد.</div>';
+ const newest=sigs.length?sigs[sigs.length-1]:null;
+ const key=newest?newest.pair+"-"+newest.ts:"";
+ if(announce&&key&&lastSeen&&key!==lastSeen&&notif)notify(newest);
+ if(key){lastSeen=key;localStorage.setItem("strongest_last",key)}
+}
+function renderNotif(){
+ $("bell").classList.toggle("off",!notif);
+ $("notifState").textContent=notif?"الإشعارات مفعلة: يصلك تنبيه عند إشارة جديدة لزوج مفعّل.":"الإشعارات موقوفة.";
+ $("notifBtn").textContent=notif?"إيقاف الإشعارات":"تفعيل إشعارات الإشارات";
+}
+async function toggleNotif(){
+ notif=!notif;localStorage.setItem("strongest_notif",notif?"1":"0");
+ if(notif){
+  if(window.Android&&Android.requestNotifications)Android.requestNotifications();
+  else if("Notification" in window&&Notification.permission==="default")await Notification.requestPermission();
+ }
+ renderNotif();
+}
+$("bell").onclick=toggleNotif;$("notifBtn").onclick=toggleNotif;
+renderPairs();renderNotif();load(false);setInterval(()=>load(true),60000);
+</script></body></html>
