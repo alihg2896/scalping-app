@@ -55,9 +55,16 @@ let lastSeen=localStorage.getItem("strongest_last")||"";
 const $=id=>document.getElementById(id);
 function fmtPair(p){return p.slice(0,3)+"/"+p.slice(3)}
 function fmtTime(ts){return new Date(ts*1000).toLocaleString("ar-IQ",{timeZone:"Asia/Baghdad",hour12:false})}
+function syncBridge(){
+ if(window.Android){
+  if(Android.setEnabledPairs)Android.setEnabledPairs(PAIRS.filter(([p])=>enabled[p]).map(([p])=>p).join(","));
+  if(Android.setNotifEnabled)Android.setNotifEnabled(notif);
+ }
+}
 function renderPairs(){
  $("pairs").innerHTML=PAIRS.map(([p,k])=>`<div class="pair"><div><b>${fmtPair(p)}</b><small>${k}</small></div><button class="sw ${enabled[p]?"on":""}" data-p="${p}" aria-label="${p}"></button></div>`).join("");
  document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{enabled[b.dataset.p]=!enabled[b.dataset.p];localStorage.setItem("strongest_pairs",JSON.stringify(enabled));renderPairs();load(false)});
+ syncBridge();
 }
 function sigHtml(s){
  const dir=s.sign>0?"شراء":"بيع", cls=s.sign>0?"buy":"sell";
@@ -72,7 +79,7 @@ function sigHtml(s){
 function notify(s){
  const title="إشارة الأقوى — "+fmtPair(s.pair)+" "+(s.sign>0?"شراء":"بيع");
  const body="الدخول "+s.entry+" | الوقف "+s.stop+" | الهدف "+s.target;
- if(window.Android&&Android.notify){Android.notify(title,body);return}
+ if(window.Android)return; // background service notifies, even app closed
  if("Notification" in window&&Notification.permission==="granted")new Notification(title,{body});
 }
 async function load(announce=true){
@@ -88,10 +95,7 @@ async function load(announce=true){
   $("testSig").innerHTML=sigHtml({pair:tst.pair,sign:tst.sign,ts:tst.ts,entry:tst.entry,stop:tst.stop,target:tst.target,status:"open"}).replace("مفتوحة","اختبار — لا تنفذها");
   if(notif&&localStorage.getItem("strongest_test_seen")!==tst.id){
    const title="إشارة اختبار — الأقوى", body="اختبار فقط، مو صفقة حقيقية، لا تنفذها";
-   if(window.Android&&Android.notify){
-    if(Android.hasNotifPermission&&!Android.hasNotifPermission()){Android.requestNotifications()}
-    else{Android.notify(title,body);localStorage.setItem("strongest_test_seen",tst.id)}
-   }
+   if(window.Android){localStorage.setItem("strongest_test_seen",tst.id)} // service notifies in background
    else if("Notification" in window&&Notification.permission==="granted"){new Notification(title,{body});localStorage.setItem("strongest_test_seen",tst.id)}
   }
  } else {$("testCard").style.display="none"}
@@ -108,7 +112,8 @@ async function load(announce=true){
 }
 function renderNotif(){
  $("bell").classList.toggle("off",!notif);
- $("notifState").textContent=notif?"الإشعارات مفعلة: يصلك تنبيه عند إشارة جديدة لزوج مفعّل.":"الإشعارات موقوفة.";
+ $("notifState").textContent=notif?"الإشعارات مفعلة: يصلك تنبيه عند إشارة جديدة لزوج مفعّل، حتى والتطبيق مغلق.":"الإشعارات موقوفة.";
+ syncBridge();
  $("notifBtn").textContent=notif?"إيقاف الإشعارات":"تفعيل إشعارات الإشارات";
 }
 async function toggleNotif(){
