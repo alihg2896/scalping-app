@@ -4,9 +4,9 @@
  "last_run": 1797341028,
  "seeded": true,
  "test_signal": {
-  "id": "test-1797349787",
-  "ts": 1797349787,
-  "expires": 1797436187,
+  "id": "test-1797349967",
+  "ts": 1797349967,
+  "expires": 1797436367,
   "pair": "EURUSD",
   "sign": 1,
   "entry": 1.0,

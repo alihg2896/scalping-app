@@ -87,10 +87,12 @@ async function load(announce=true){
   $("testCard").style.display="";
   $("testSig").innerHTML=sigHtml({pair:tst.pair,sign:tst.sign,ts:tst.ts,entry:tst.entry,stop:tst.stop,target:tst.target,status:"open"}).replace("مفتوحة","اختبار — لا تنفذها");
   if(notif&&localStorage.getItem("strongest_test_seen")!==tst.id){
-   localStorage.setItem("strongest_test_seen",tst.id);
    const title="إشارة اختبار — الأقوى", body="اختبار فقط، مو صفقة حقيقية، لا تنفذها";
-   if(window.Android&&Android.notify)Android.notify(title,body);
-   else if("Notification" in window&&Notification.permission==="granted")new Notification(title,{body});
+   if(window.Android&&Android.notify){
+    if(Android.hasNotifPermission&&!Android.hasNotifPermission()){Android.requestNotifications()}
+    else{Android.notify(title,body);localStorage.setItem("strongest_test_seen",tst.id)}
+   }
+   else if("Notification" in window&&Notification.permission==="granted"){new Notification(title,{body});localStorage.setItem("strongest_test_seen",tst.id)}
   }
  } else {$("testCard").style.display="none"}
  $("open").textContent=sigs.filter(s=>s.status==="open").length;
@@ -118,5 +120,5 @@ async function toggleNotif(){
  renderNotif();
 }
 $("bell").onclick=toggleNotif;$("notifBtn").onclick=toggleNotif;
-renderPairs();renderNotif();load(false);setInterval(()=>load(true),60000);
+renderPairs();renderNotif();if(notif&&window.Android&&Android.requestNotifications)Android.requestNotifications();load(false);setInterval(()=>load(true),60000);
 </script></body></html>
