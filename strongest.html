@@ -36,6 +36,7 @@ button.act{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:11p
 </div>
 <p class="muted">وقف وهدف ثابتان من بنية الصفقة، الهدف يساوي الوقف، والوقف بين دولار ونص وخمسة دولارات بلوت 0.01. ما تبات: تُغلق بنهاية يومها إن لم تصل. الذهب بره لحد ما يكبر الحساب.</p>
 </section>
+<section class="card" id="testCard" style="display:none;border-color:#eab308"><h2>⚠️ إشارة اختبار</h2><div id="testSig"></div><p class="muted">هذه إشارة اختبار فقط حتى تشوف الإشعار. مو صفقة حقيقية، لا تنفذها، وما دخلت السجل.</p></section>
 <section class="card"><h2>آخر إشارة</h2><div id="latest"><div class="empty">لا إشارة بعد — صفقاتها قليلة، فقد تمر أيام بلا إشارة.</div></div></section>
 <section class="card"><h2>الأزواج</h2>
 <p class="muted">كل الأزواج الرئيسية والثانوية الـ28 بدون استثناء. فعّل أو أوقف أي زوج؛ الإيقاف يخفي إشاراته وإشعاراته عندك.</p>
@@ -81,6 +82,17 @@ async function load(announce=true){
  }
  if(!st){$("meta").textContent="تعذر جلب السجل هسه، أعيد المحاولة تلقائياً.";return}
  const sigs=(st.signals||[]).filter(s=>enabled[s.pair]);
+ const tst=st.test_signal;
+ if(tst&&(!tst.expires||tst.expires*1000>Date.now())){
+  $("testCard").style.display="";
+  $("testSig").innerHTML=sigHtml({pair:tst.pair,sign:tst.sign,ts:tst.ts,entry:tst.entry,stop:tst.stop,target:tst.target,status:"open"}).replace("مفتوحة","اختبار — لا تنفذها");
+  if(notif&&localStorage.getItem("strongest_test_seen")!==tst.id){
+   localStorage.setItem("strongest_test_seen",tst.id);
+   const title="إشارة اختبار — الأقوى", body="اختبار فقط، مو صفقة حقيقية، لا تنفذها";
+   if(window.Android&&Android.notify)Android.notify(title,body);
+   else if("Notification" in window&&Notification.permission==="granted")new Notification(title,{body});
+  }
+ } else {$("testCard").style.display="none"}
  $("open").textContent=sigs.filter(s=>s.status==="open").length;
  $("wins").textContent=sigs.filter(s=>s.status==="win").length;
  $("losses").textContent=sigs.filter(s=>s.status==="loss").length;

@@ -2,5 +2,16 @@
  "live_from": 1797340649,
  "signals": [],
  "last_run": 1797341028,
- "seeded": true
+ "seeded": true,
+ "test_signal": {
+  "id": "test-1797349787",
+  "ts": 1797349787,
+  "expires": 1797436187,
+  "pair": "EURUSD",
+  "sign": 1,
+  "entry": 1.0,
+  "stop": 0.9985,
+  "target": 1.0015,
+  "label": "اختبار — مو صفقة حقيقية، لا تنفذها"
+ }
 }
