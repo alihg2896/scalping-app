@@ -38,7 +38,7 @@ button.act{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:11p
 </section>
 <section class="card"><h2>آخر إشارة</h2><div id="latest"><div class="empty">لا إشارة بعد — صفقاتها قليلة، فقد تمر أيام بلا إشارة.</div></div></section>
 <section class="card"><h2>الأزواج</h2>
-<p class="muted">كل الأزواج الرئيسية والثانوية بدون استثناء. فعّل أو أوقف أي زوج؛ الإيقاف يخفي إشاراته وإشعاراته عندك.</p>
+<p class="muted">كل الأزواج الرئيسية والثانوية الـ28 بدون استثناء. فعّل أو أوقف أي زوج؛ الإيقاف يخفي إشاراته وإشعاراته عندك.</p>
 <div class="pairs" id="pairs"></div></section>
 <section class="card"><h2>الإشعارات</h2>
 <p class="muted" id="notifState"></p>
@@ -46,7 +46,7 @@ button.act{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:11p
 <section class="card"><h2>سجل الإشارات</h2><div id="log"><div class="empty">لا إشارة بعد.</div></div></section>
 </main>
 <script>
-const PAIRS=[["EURUSD","رئيسي"],["GBPUSD","رئيسي"],["USDJPY","رئيسي"],["AUDUSD","رئيسي"],["NZDUSD","رئيسي"],["USDCHF","رئيسي"],["USDCAD","رئيسي"],["EURGBP","ثانوي"],["EURJPY","ثانوي"],["GBPJPY","ثانوي"],["AUDJPY","ثانوي"],["EURCHF","ثانوي"],["EURAUD","ثانوي"],["EURCAD","ثانوي"],["GBPAUD","ثانوي"]];
+const PAIRS=[["EURUSD","رئيسي"],["GBPUSD","رئيسي"],["USDJPY","رئيسي"],["AUDUSD","رئيسي"],["NZDUSD","رئيسي"],["USDCHF","رئيسي"],["USDCAD","رئيسي"],["EURGBP","ثانوي"],["EURJPY","ثانوي"],["EURAUD","ثانوي"],["EURNZD","ثانوي"],["EURCHF","ثانوي"],["EURCAD","ثانوي"],["GBPJPY","ثانوي"],["GBPAUD","ثانوي"],["GBPNZD","ثانوي"],["GBPCHF","ثانوي"],["GBPCAD","ثانوي"],["AUDJPY","ثانوي"],["AUDNZD","ثانوي"],["AUDCHF","ثانوي"],["AUDCAD","ثانوي"],["NZDJPY","ثانوي"],["NZDCHF","ثانوي"],["NZDCAD","ثانوي"],["CHFJPY","ثانوي"],["CADJPY","ثانوي"],["CADCHF","ثانوي"]];
 let enabled={}; try{enabled=JSON.parse(localStorage.getItem("strongest_pairs")||"{}")}catch(e){}
 PAIRS.forEach(([p])=>{if(enabled[p]===undefined)enabled[p]=true});
 let notif=localStorage.getItem("strongest_notif")!=="0";
