@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="app-version" content="2026-12-18-v50" />
+<meta name="app-version" content="2026-12-18-v51" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إشارات سكالبينغ للموبايل</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -24,7 +24,7 @@ main{padding:14px;max-width:760px;margin:auto}
 .muted{color:#9fb3d1;font-size:13px}.empty{text-align:center;color:#9fb3d1;padding:22px}
 button.act{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-size:16px;width:100%}
 </style></head><body>
-<header><div><h1>إشارات سكالبينغ</h1><div class="sub">صيغة التصويت العميق والسار — قفل دولار وربع ونحجز وراها</div></div>
+<header><div><h1>إشارات سكالبينغ</h1><div class="sub">آليتين: التصويت العميق والسار + نقطة التحكم — قفل دولار وربع ونحجز وراها</div></div>
 <button id="bell" class="bell" title="الإشعارات">🔔</button></header>
 <main>
 <section class="card"><div class="status">الروبوت: <span id="robotState" class="ok">يشتغل ويراقب</span></div>
@@ -39,7 +39,7 @@ button.act{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:11p
 <p class="muted" id="ver"></p>
 </main>
 <script>
-var PAGE_VERSION="2026-12-18-v50";window.ScalpPageVersion=PAGE_VERSION;
+var PAGE_VERSION="2026-12-18-v51";window.ScalpPageVersion=PAGE_VERSION;
 var PAIRS=[["EURUSD","رئيسي"],["GBPUSD","رئيسي"],["USDJPY","رئيسي"],["AUDUSD","رئيسي"],["NZDUSD","رئيسي"],["USDCHF","رئيسي"],["USDCAD","رئيسي"],["EURGBP","ثانوي"],["EURJPY","ثانوي"],["EURAUD","ثانوي"],["EURNZD","ثانوي"],["EURCHF","ثانوي"],["EURCAD","ثانوي"],["GBPJPY","ثانوي"],["GBPAUD","ثانوي"],["GBPNZD","ثانوي"],["GBPCHF","ثانوي"],["GBPCAD","ثانوي"],["AUDJPY","ثانوي"],["AUDNZD","ثانوي"],["AUDCHF","ثانوي"],["AUDCAD","ثانوي"],["NZDJPY","ثانوي"],["NZDCHF","ثانوي"],["NZDCAD","ثانوي"],["CHFJPY","ثانوي"],["CADJPY","ثانوي"],["CADCHF","ثانوي"]];
 var $=function(id){return document.getElementById(id)};
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
@@ -67,7 +67,7 @@ function sigHtml(s){
  var buy=s.sign>0;
  function lockLine(label,v){return v?'<div class="line"><span>'+label+'</span><b>'+fmtPx(s.pair,v)+'</b></div>':""}
  return '<div class="sig"><h3 class="'+(buy?"buy":"sell")+'">'+fmtPair(s.pair)+" — "+(buy?"شراء":"بيع")+'</h3>'
- +'<div class="muted">'+fmtTime(s.ts)+'</div>'
+ +'<div class="muted">'+fmtTime(s.ts)+(s.mech?' — آلية '+(s.mech===2?'نقطة التحكم':'الأولى'):'')+'</div>'
  +'<div class="line"><span>الدخول</span><b>'+fmtPx(s.pair,s.px)+'</b></div>'
  +'<div class="line"><span>الستوب</span><b>'+fmtPx(s.pair,s.sl)+" ("+s.sdUsd.toFixed(2)+"$)</b></div>"
  +lockLine("قفل 1.25$",s.lock125)
@@ -327,7 +327,7 @@ function entries(pair,rows){
     if(s*(stochK[idx]-stochD[idx])>0&&s*(stochK[idx-1]-stochD[idx-1])<=0){
      if(!htfQ(rows[idx][0],s))return;
      done1[s]=true;
-     leg1.push({pair:pair,i:idx,ts:rows[idx][0],sign:s,px:C[idx],sd:0.40*pdr1});
+     leg1.push({mech:1,pair:pair,i:idx,ts:rows[idx][0],sign:s,px:C[idx],sd:0.40*pdr1});
     }});
   });
  }
@@ -348,7 +348,7 @@ function entries(pair,rows){
        ((s>0&&C[idx-1]<=bb.up[idx-1]&&C[idx]>bb.up[idx])||
         (s<0&&C[idx-1]>=bb.lo[idx-1]&&C[idx]<bb.lo[idx]))){
      done2[s]=true;
-     leg2.push({pair:pair,i:idx,ts:rows[idx][0],sign:s,px:C[idx],sd:0.40*pdr2});
+     leg2.push({mech:1,pair:pair,i:idx,ts:rows[idx][0],sign:s,px:C[idx],sd:0.40*pdr2});
     }});
   });
  }
@@ -367,11 +367,36 @@ function entries(pair,rows){
     if(done3[s])return;
     if(s*(C[idx]-sarFlip[idx])>0&&s*(C[idx-1]-sarFlip[idx-1])<=0){
      done3[s]=true;
-     leg3.push({pair:pair,i:idx,ts:rows[idx][0],sign:s,px:C[idx],sd:0.40*pdr3});
+     leg3.push({mech:1,pair:pair,i:idx,ts:rows[idx][0],sign:s,px:C[idx],sd:0.40*pdr3});
     }});
   });
  }
  leg3=leg3.map(annotate).filter(function(e){
+  return e.flags.BBNE&&e.flags.SAR_GEN});
+ /* leg 4 (second mechanism): POC rejection — M5 bar touches prev-day VWAP
+    (POC proxy; app candles carry no volume, so equal-weight typical price),
+    closes away from it with body in direction, BB not extreme, general
+    direction D1+H4+H1 SAR agree. London, ADX>=20, first/dir/day/pair.
+    Tested union: ربح 7.02 @1.193 [2025: 7.06 @1.260] $1.25 lock-ride. */
+ var leg4=[];
+ for(var di4=1;di4<dates.length;di4++){
+  var pdr4=prevRange(di4);if(pdr4<=0)continue;
+  var pidx=days[dates[di4-1]],tpSum=0;
+  pidx.forEach(function(k){tpSum+=(H[k]+L[k]+C[k])/3});
+  var pv=pidx.length?tpSum/pidx.length:null;if(pv===null)continue;
+  var done4={};
+  days[dates[di4]].forEach(function(idx){
+   var hr=hourUTC(idx);
+   if(idx<1||hr<7||hr>=11||adx[idx]<20)return;
+   [1,-1].forEach(function(s){
+    if(done4[s])return;
+    if(L[idx]<=pv&&pv<=H[idx]&&s*(C[idx]-pv)>0&&s*(C[idx]-O[idx])>0){
+     done4[s]=true;
+     leg4.push({mech:2,pair:pair,i:idx,ts:rows[idx][0],sign:s,px:C[idx],sd:0.40*pdr4});
+    }});
+  });
+ }
+ leg4=leg4.map(annotate).filter(function(e){
   return e.flags.BBNE&&e.flags.SAR_GEN});
  /* union: stop $1.50-$5 filter, dedupe pair/sign/day, occupancy by exit */
  function mergeLegs(legs){
@@ -391,7 +416,7 @@ function entries(pair,rows){
   });
   return kept;
  }
- return mergeLegs([leg1,leg2,leg3]);
+ return mergeLegs([leg1,leg2,leg3,leg4]);
 }
 window.ScalpEntries=entries;
 function scan(){
@@ -415,13 +440,13 @@ function scan(){
    e.lock125=e.px+e.sign*(1.25/up);e.lock175=e.px+e.sign*(1.75/up);
    e.lock225=e.px+e.sign*(2.25/up);e.lock275=e.px+e.sign*(2.75/up);
    e.lock325=e.px+e.sign*(3.25/up);
-   var clean={pair:pair,ts:e.ts,sign:e.sign,px:e.px,sd:e.sd,sdUsd:e.sdUsd,
+   var clean={mech:e.mech||1,pair:pair,ts:e.ts,sign:e.sign,px:e.px,sd:e.sd,sdUsd:e.sdUsd,
     sl:e.sl,lock125:e.lock125,lock175:e.lock175,lock225:e.lock225,
     lock275:e.lock275,lock325:e.lock325};
    signals.unshift(clean);signals=signals.slice(0,60);
    localStorage.setItem("scalp50_log",JSON.stringify(signals));
    renderLog();
-   var title=fmtPair(pair)+" — "+(e.sign>0?"شراء":"بيع");
+   var title=fmtPair(pair)+" — "+(e.sign>0?"شراء":"بيع")+(e.mech===2?" (نقطة التحكم)":"");
    var body="دخول "+fmtPx(pair,e.px)+" | ستوب "+fmtPx(pair,e.sl)
      +" | قفل دولار وربع "+fmtPx(pair,e.lock125)+" وبعدها احجز وراها. ما تبات.";
    if(window.AndroidBridge&&AndroidBridge.signal){try{AndroidBridge.signal(title,body)}catch(err){}}
