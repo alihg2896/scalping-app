@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="app-version" content="2026-12-18-v62" />
+<meta name="app-version" content="2026-12-18-v63" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إشارات التداول السريع</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -44,7 +44,7 @@ button.copy{background:#1d4ed8;color:#fff;border:0;border-radius:14px;padding:13
 .dot.ready{background:#4ade80}.win{color:#4ade80}.loss{color:#f87171}
 
 .core-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0 2px}
-.core{position:relative;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd7f2,#ff4fd8 35%,#a21caf 65%,#2a0a3a);box-shadow:0 0 60px #ff4fd8aa,0 0 120px #a21caf66,inset 0 0 40px #fff3;animation:pulse 2.6s ease-in-out infinite}
+.core{position:relative;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd7f2,#ff4fd8 35%,#a21caf 65%,#2a0a3a);box-shadow:0 0 34px #ff4fd888,inset 0 0 24px #fff3;animation:pulse 3.2s ease-in-out infinite;will-change:transform}
 .core:before,.core:after{content:"";position:absolute;inset:-18px;border:1px dashed #ff4fd866;border-radius:50%;animation:spin 24s linear infinite}
 .core:after{inset:-34px;border-color:#38bdf855;animation-duration:40s;animation-direction:reverse}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
@@ -62,15 +62,15 @@ button.copy{background:#1d4ed8;color:#fff;border:0;border-radius:14px;padding:13
 .inode:after{content:"";position:absolute;top:50%;left:100%;width:26px;height:2px;background:var(--c);box-shadow:0 0 8px var(--c)}
 .inode .st{font-size:10px;font-weight:800}
 .sphere-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
-.core{width:150px;height:150px;background-image:radial-gradient(circle,#fff8 1px,transparent 1.6px),radial-gradient(circle at 35% 30%,#ffd7f2,#ff4fd8 35%,#a21caf 65%,#2a0a3a);background-size:11px 11px,100% 100%;animation:pulse 2.6s ease-in-out infinite,drift 9s linear infinite}
-@keyframes drift{to{background-position:44px 22px,0 0}}
+.core{width:150px;height:150px;background-image:radial-gradient(circle,#fff8 1px,transparent 1.6px),radial-gradient(circle at 35% 30%,#ffd7f2,#ff4fd8 35%,#a21caf 65%,#2a0a3a);background-size:11px 11px,100% 100%;animation:pulse 3.2s ease-in-out infinite}
+
 .beams{position:absolute;inset:0;pointer-events:none}
-.beams i{position:absolute;right:58%;height:2px;width:42%;border-radius:2px;opacity:.85;animation:beam 1.8s ease-in-out infinite}
-.beams i:nth-child(1){top:18%;background:#2dd4bf;box-shadow:0 0 9px #2dd4bf;transform:rotate(16deg);transform-origin:right}
-.beams i:nth-child(2){top:36%;background:#fb7185;box-shadow:0 0 9px #fb7185;transform:rotate(7deg);transform-origin:right;animation-delay:.3s}
-.beams i:nth-child(3){top:52%;background:#34d399;box-shadow:0 0 9px #34d399;animation-delay:.6s}
-.beams i:nth-child(4){top:68%;background:#facc15;box-shadow:0 0 9px #facc15;transform:rotate(-8deg);transform-origin:right;animation-delay:.9s}
-.beams i:nth-child(5){top:84%;background:#a78bfa;box-shadow:0 0 9px #a78bfa;transform:rotate(-17deg);transform-origin:right;animation-delay:1.2s}
+.beams i{position:absolute;right:58%;height:2px;width:42%;border-radius:2px;opacity:.85;animation:beam 2.6s ease-in-out infinite}
+.beams i:nth-child(1){top:18%;background:#2dd4bf;transform:rotate(16deg);transform-origin:right}
+.beams i:nth-child(2){top:36%;background:#fb7185;transform:rotate(7deg);transform-origin:right;animation-delay:.3s}
+.beams i:nth-child(3){top:52%;background:#34d399;animation-delay:.6s}
+.beams i:nth-child(4){top:68%;background:#facc15;transform:rotate(-8deg);transform-origin:right;animation-delay:.9s}
+.beams i:nth-child(5){top:84%;background:#a78bfa;transform:rotate(-17deg);transform-origin:right;animation-delay:1.2s}
 @keyframes beam{0%,100%{opacity:.25}50%{opacity:1}}
 .stage{position:relative}
 .livebadge{display:inline-block;border:1px solid #34d399;color:#34d399;border-radius:999px;padding:2px 12px;font-size:12px;font-weight:800;letter-spacing:0}
@@ -113,12 +113,12 @@ button.exec{background:linear-gradient(180deg,#db2777,#9d174d);color:#fff;border
 <input type="range" id="vol" min="0" max="100" value="80">
 <button class="act" id="bell">اختبار الصوت والإشعار</button>
 <p class="muted">يعمل الصوت داخل التطبيق أثناء فتحه.</p></section>
-<section class="card"><h2>الأزواج (46)</h2><p class="muted">تعمل جميع الأزواج بالقواعد نفسها.</p><div class="pairs" id="pairs"></div></section>
+<section class="card"><h2>الأزواج (46)</h2><p class="muted">تعمل جميع الأزواج بالقواعد نفسها.</p><div class="pairs" id="pairs"><div class="pair"><div><b><span class="dot"></span>EUR/USD</b><small>رئيسي — بانتظار البيانات</small></div><button class="sw on" data-p="EURUSD"></button></div><div class="pair"><div><b><span class="dot"></span>GBP/USD</b><small>رئيسي — بانتظار البيانات</small></div><button class="sw on" data-p="GBPUSD"></button></div><div class="pair"><div><b><span class="dot"></span>USD/JPY</b><small>رئيسي — بانتظار البيانات</small></div><button class="sw on" data-p="USDJPY"></button></div><div class="pair"><div><b><span class="dot"></span>AUD/USD</b><small>رئيسي — بانتظار البيانات</small></div><button class="sw on" data-p="AUDUSD"></button></div><div class="pair"><div><b><span class="dot"></span>NZD/USD</b><small>رئيسي — بانتظار البيانات</small></div><button class="sw on" data-p="NZDUSD"></button></div><div class="pair"><div><b><span class="dot"></span>USD/CHF</b><small>رئيسي — بانتظار البيانات</small></div><button class="sw on" data-p="USDCHF"></button></div><div class="pair"><div><b><span class="dot"></span>USD/CAD</b><small>رئيسي — بانتظار البيانات</small></div><button class="sw on" data-p="USDCAD"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/GBP</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="EURGBP"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/JPY</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="EURJPY"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/AUD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="EURAUD"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/NZD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="EURNZD"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/CHF</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="EURCHF"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/CAD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="EURCAD"></button></div><div class="pair"><div><b><span class="dot"></span>GBP/JPY</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="GBPJPY"></button></div><div class="pair"><div><b><span class="dot"></span>GBP/AUD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="GBPAUD"></button></div><div class="pair"><div><b><span class="dot"></span>GBP/NZD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="GBPNZD"></button></div><div class="pair"><div><b><span class="dot"></span>GBP/CHF</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="GBPCHF"></button></div><div class="pair"><div><b><span class="dot"></span>GBP/CAD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="GBPCAD"></button></div><div class="pair"><div><b><span class="dot"></span>AUD/JPY</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="AUDJPY"></button></div><div class="pair"><div><b><span class="dot"></span>AUD/NZD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="AUDNZD"></button></div><div class="pair"><div><b><span class="dot"></span>AUD/CHF</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="AUDCHF"></button></div><div class="pair"><div><b><span class="dot"></span>AUD/CAD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="AUDCAD"></button></div><div class="pair"><div><b><span class="dot"></span>NZD/JPY</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="NZDJPY"></button></div><div class="pair"><div><b><span class="dot"></span>NZD/CHF</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="NZDCHF"></button></div><div class="pair"><div><b><span class="dot"></span>NZD/CAD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="NZDCAD"></button></div><div class="pair"><div><b><span class="dot"></span>CHF/JPY</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="CHFJPY"></button></div><div class="pair"><div><b><span class="dot"></span>CAD/JPY</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="CADJPY"></button></div><div class="pair"><div><b><span class="dot"></span>CAD/CHF</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="CADCHF"></button></div><div class="pair"><div><b><span class="dot"></span>USD/SEK</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDSEK"></button></div><div class="pair"><div><b><span class="dot"></span>USD/NOK</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDNOK"></button></div><div class="pair"><div><b><span class="dot"></span>USD/DKK</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDDKK"></button></div><div class="pair"><div><b><span class="dot"></span>USD/PLN</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDPLN"></button></div><div class="pair"><div><b><span class="dot"></span>USD/MXN</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDMXN"></button></div><div class="pair"><div><b><span class="dot"></span>USD/ZAR</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDZAR"></button></div><div class="pair"><div><b><span class="dot"></span>USD/TRY</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDTRY"></button></div><div class="pair"><div><b><span class="dot"></span>USD/SGD</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDSGD"></button></div><div class="pair"><div><b><span class="dot"></span>USD/HKD</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDHKD"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/SEK</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="EURSEK"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/NOK</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="EURNOK"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/PLN</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="EURPLN"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/TRY</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="EURTRY"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/SGD</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="EURSGD"></button></div><div class="pair"><div><b><span class="dot"></span>GBP/SEK</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="GBPSEK"></button></div><div class="pair"><div><b><span class="dot"></span>GBP/SGD</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="GBPSGD"></button></div><div class="pair"><div><b><span class="dot"></span>AUD/SGD</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="AUDSGD"></button></div><div class="pair"><div><b><span class="dot"></span>SGD/JPY</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="SGDJPY"></button></div></div></section>
 <section class="card"><h2>سجل الإشارات</h2><div id="log"><div class="empty">لا إشارة بعد.</div></div></section>
 <p class="muted" id="ver"></p>
 </main>
 <script>
-(function(){try{var cur="2026-12-18-v62";
+(function(){try{var cur="2026-12-18-v63";
 function vn(v){return v.replace(/\D/g,"")}
 function chk(){fetch(location.href.split("?")[0]+"?v="+Date.now(),{cache:"no-store"})
 .then(function(r){return r.text()}).then(function(t){
@@ -130,15 +130,15 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(
 }catch(e){}})();
 </script>
 <script>
-var PAGE_VERSION="2026-12-18-v62";window.ScalpPageVersion=PAGE_VERSION;
+var PAGE_VERSION="2026-12-18-v63";window.ScalpPageVersion=PAGE_VERSION;
 var PAIRS=[["EURUSD","رئيسي"],["GBPUSD","رئيسي"],["USDJPY","رئيسي"],["AUDUSD","رئيسي"],["NZDUSD","رئيسي"],["USDCHF","رئيسي"],["USDCAD","رئيسي"],["EURGBP","ثانوي"],["EURJPY","ثانوي"],["EURAUD","ثانوي"],["EURNZD","ثانوي"],["EURCHF","ثانوي"],["EURCAD","ثانوي"],["GBPJPY","ثانوي"],["GBPAUD","ثانوي"],["GBPNZD","ثانوي"],["GBPCHF","ثانوي"],["GBPCAD","ثانوي"],["AUDJPY","ثانوي"],["AUDNZD","ثانوي"],["AUDCHF","ثانوي"],["AUDCAD","ثانوي"],["NZDJPY","ثانوي"],["NZDCHF","ثانوي"],["NZDCAD","ثانوي"],["CHFJPY","ثانوي"],["CADJPY","ثانوي"],["CADCHF","ثانوي"]].concat([["USDSEK","إضافي"],["USDNOK","إضافي"],["USDDKK","إضافي"],["USDPLN","إضافي"],["USDMXN","إضافي"],["USDZAR","إضافي"],["USDTRY","إضافي"],["USDSGD","إضافي"],["USDHKD","إضافي"],["EURSEK","إضافي"],["EURNOK","إضافي"],["EURPLN","إضافي"],["EURTRY","إضافي"],["EURSGD","إضافي"],["GBPSEK","إضافي"],["GBPSGD","إضافي"],["AUDSGD","إضافي"],["SGDJPY","إضافي"]]);
 var $=function(id){return document.getElementById(id)};
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
-var enabled=lsGet("scalp50_pairs",null)||lsGet("scalp49_pairs",{});
+var enabled=lsGet("scalp50_pairs",null)||lsGet("scalp49_pairs",{});if(!enabled||typeof enabled!=="object"||Array.isArray(enabled))enabled={};
 PAIRS.forEach(function(p){if(enabled[p[0]]===undefined)enabled[p[0]]=true});
-var robotOn=(localStorage.getItem("scalp50_on")||localStorage.getItem("scalp49_on"))!=="0";
+var robotOn=true;try{robotOn=(localStorage.getItem("scalp50_on")||localStorage.getItem("scalp49_on"))!=="0"}catch(e){}
 var candles={};var seen=lsGet("scalp50_seen",{});
-var signals=lsGet("scalp50_log",null)||lsGet("scalp49_log",[]);
+var signals=lsGet("scalp50_log",null)||lsGet("scalp49_log",[]);if(!Array.isArray(signals))signals=[];
 var entriesCache={};
 function fmtPair(p){return p.slice(0,3)+"/"+p.slice(3)}
 function fmtPx(p,x){return x.toFixed(p.indexOf("JPY")>=0?3:5)}
@@ -149,9 +149,21 @@ function syncBridge(){
   try{if(AndroidBridge.robotState)AndroidBridge.robotState(robotOn)}catch(e){}
  }
 }
+var pairsBuilt=false;
 function renderPairs(){
- $("pairs").innerHTML=PAIRS.map(function(p){var ready=candles[p[0]]&&candles[p[0]].length>=60;return '<div class="pair"><div><b><span class="dot '+(ready?'ready':'')+'"></span>'+fmtPair(p[0])+'</b><small>'+p[1]+' — '+(ready?'جاهز':'بانتظار البيانات')+'</small></div><button class="sw '+(enabled[p[0]]?"on":"")+'" data-p="'+p[0]+'"></button></div>'}).join("");
- Array.prototype.forEach.call(document.querySelectorAll(".sw"),function(b){b.onclick=function(){enabled[b.dataset.p]=!enabled[b.dataset.p];localStorage.setItem("scalp50_pairs",JSON.stringify(enabled));renderPairs()}});
+ var box=$("pairs");if(!box)return;
+ if(!pairsBuilt||box.children.length!==PAIRS.length){
+  box.innerHTML=PAIRS.map(function(p){var ready=candles[p[0]]&&candles[p[0]].length>=60;return '<div class="pair"><div><b><span class="dot '+(ready?'ready':'')+'"></span>'+fmtPair(p[0])+'</b><small>'+p[1]+' — '+(ready?'جاهز':'بانتظار البيانات')+'</small></div><button class="sw '+(enabled[p[0]]?"on":"")+'" data-p="'+p[0]+'"></button></div>'}).join("");
+  Array.prototype.forEach.call(box.querySelectorAll(".sw"),function(b){b.onclick=function(){enabled[b.dataset.p]=!enabled[b.dataset.p];try{localStorage.setItem("scalp50_pairs",JSON.stringify(enabled))}catch(e){}renderPairs()}});
+  pairsBuilt=true;
+ }else{
+  for(var i=0;i<PAIRS.length;i++){var p=PAIRS[i],el=box.children[i];if(!el)continue;
+   var ready=!!(candles[p[0]]&&candles[p[0]].length>=60);
+   var dot=el.querySelector(".dot"),sm=el.querySelector("small"),sw=el.querySelector(".sw");
+   var wantDot="dot"+(ready?" ready":"");if(dot&&dot.className!==wantDot)dot.className=wantDot;
+   var wantTxt=p[1]+" — "+(ready?"جاهز":"بانتظار البيانات");if(sm&&sm.textContent!==wantTxt)sm.textContent=wantTxt;
+   var wantSw="sw"+(enabled[p[0]]?" on":"");if(sw&&sw.className!==wantSw)sw.className=wantSw;}
+ }
  syncBridge();renderCounts();
 }
 try{renderPairs()}catch(e){}
@@ -204,8 +216,8 @@ function renderToday(){
 function bindCopy(){
  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"),function(b){
   b.onclick=function(){var s=signals[parseInt(b.dataset.copy,10)];if(!s)return;
-   var txt=fmtPair(s.pair)+" — "+(s.sign>0?"شراء":"بيع")+\nسعر الدخول "+fmtPx(s.pair,s.px)
-    +\nوقف الخسارة "+fmtPx(s.pair,s.sl)+\nالهدف الأول: حجز 1.25$ عند "+fmtPx(s.pair,s.lock125);
+   var txt=fmtPair(s.pair)+" — "+(s.sign>0?"شراء":"بيع")+"\nسعر الدخول "+fmtPx(s.pair,s.px)
+    +"\nوقف الخسارة "+fmtPx(s.pair,s.sl)+"\nالهدف الأول: حجز 1.25$ عند "+fmtPx(s.pair,s.lock125);
    function done(){b.textContent="تم النسخ ✓";setTimeout(function(){b.textContent="نسخ الإشارة"},1500)}
    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(done);
    else{var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
@@ -217,14 +229,17 @@ function renderLog(){renderCounts();renderGuards();renderToday();
   $("log").innerHTML=signals.slice(0,30).map(function(s,i){return sigHtml(s,i)}).join("");}
  bindCopy();
 }
-var waveT=0;
-function drawWave(){var cv=$("wave");if(!cv)return;var ctx=cv.getContext("2d");
- ctx.clearRect(0,0,cv.width,cv.height);waveT+=0.06;
+var waveT=0,waveLast=0;
+function drawWave(ts){requestAnimationFrame(drawWave);
+ if(document.hidden)return;
+ if(ts&&ts-waveLast<90)return;waveLast=ts||0;
+ var cv=$("wave");if(!cv)return;var ctx=cv.getContext("2d");
+ ctx.clearRect(0,0,cv.width,cv.height);waveT+=0.18;
  var s=signals[0],amp=s&&!s.status?22:10,col=s&&!s.status?(s.sign>0?"#22c55e":"#ef4444"):"#ff4fd8";
- ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.shadowColor=col;ctx.shadowBlur=10;ctx.beginPath();
- for(var x=0;x<=cv.width;x+=4){var y=cv.height/2+Math.sin(x/46+waveT)*amp*Math.sin(x/cv.width*Math.PI);
+ ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();
+ for(var x=0;x<=cv.width;x+=8){var y=cv.height/2+Math.sin(x/46+waveT)*amp*Math.sin(x/cv.width*Math.PI);
   x===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}
- ctx.stroke();ctx.shadowBlur=0;requestAnimationFrame(drawWave)}
+ ctx.stroke()}
 try{drawWave()}catch(e){}
 $("execBtn").onclick=function(){var b=document.querySelector("[data-copy='0']");
  if(b)b.click();else{var e=$("execBtn");var old=e.innerHTML;e.innerHTML="لا صفقة";
@@ -648,44 +663,62 @@ function settleSignals(){
    peak=Math.max(peak,fav);
   }
  });
- if(changed)localStorage.setItem("scalp50_log",JSON.stringify(signals));
+ if(changed){try{localStorage.setItem("scalp50_log",JSON.stringify(signals))}catch(e){}}return changed;
 }
+var scanBusy=false,scanQueued=false,scanTimer=null;
+function scheduleScan(){if(scanTimer)return;scanTimer=setTimeout(function(){scanTimer=null;scan()},1200)}
 function scan(){
  if(!robotOn)return;
- var ready=0,now=Math.floor(Date.now()/1000);
- PAIRS.forEach(function(p){
-  var pair=p[0];if(!enabled[pair]||!candles[pair])return;
-  ready++;
-  var rows=candles[pair];
-  var cacheKey=rows.length+"_"+rows[rows.length-1][0]+"_"+rows[rows.length-1][4];
-  if(!entriesCache[pair]||entriesCache[pair].key!==cacheKey)
-   entriesCache[pair]={key:cacheKey,list:entries(pair,rows)};
-  try{entriesCache[pair].list.forEach(function(e){
-   var key=pair+"|"+e.ts+"|"+e.sign;
-   if(seen[key])return;
-   seen[key]=1;localStorage.setItem("scalp50_seen",JSON.stringify(seen));
-   if(now-e.ts>900||e.ts>now+300)return;
-   var up=usdPer(pair,e.px);
-   e.sdUsd=e.sd*up;
-   e.sl=e.px-e.sign*e.sd;
-   e.lock125=e.px+e.sign*(1.25/up);e.lock175=e.px+e.sign*(1.75/up);
-   e.lock225=e.px+e.sign*(2.25/up);e.lock275=e.px+e.sign*(2.75/up);
-   e.lock325=e.px+e.sign*(3.25/up);
-   var clean={mech:e.mech||1,pair:pair,ts:e.ts,sign:e.sign,px:e.px,sd:e.sd,sdUsd:e.sdUsd,
-    sl:e.sl,lock125:e.lock125,lock175:e.lock175,lock225:e.lock225,
-    lock275:e.lock275,lock325:e.lock325,guards:e.flags?{gen:!!e.flags.SAR_GEN,bbne:!!e.flags.BBNE,poc:!!e.flags.LOC_POC,vol:!!e.flags.VOL_LATE,deep:e.flags.DEEPVOTE+(e.flags.LOC_POC?1:0),strong:e.flags.VOTE_STRONG,di:!!e.flags.DI_DIR}:null};
-   signals.unshift(clean);signals=signals.slice(0,60);
-   localStorage.setItem("scalp50_log",JSON.stringify(signals));
-   renderLog();playSound();
-   var title=fmtPair(pair)+" — "+(e.sign>0?"شراء":"بيع")+(e.mech===2?" (الطريقة الثانية)":"");
-   var body="سعر الدخول "+fmtPx(pair,e.px)+" | وقف الخسارة "+fmtPx(pair,e.sl)
-     +" | الهدف الأول: حجز الربح عند "+fmtPx(pair,e.lock125)+" — يُحجز الربح ثم يُرفع مع الحركة. الإغلاق في اليوم نفسه.";
-   if(window.AndroidBridge&&AndroidBridge.signal){try{AndroidBridge.signal(title,body)}catch(err){}}
-   else if("Notification" in window&&Notification.permission==="granted")new Notification(title,{body:body});
-  });}catch(err){}
- });
- settleSignals();renderLog();renderPairs();
- $("readyCount").textContent=ready;var _d=$("tsReady");if(_d)_d.textContent=ready;$("meta").textContent="آخر فحص "+fmtTime(now);
+ if(scanBusy){scanQueued=true;return}
+ scanBusy=true;
+ var ready=0,now=Math.floor(Date.now()/1000),idx=0,anyNew=false;
+ function finish(){
+  scanBusy=false;
+  var settled=false;try{settled=settleSignals()}catch(e){}
+  if(anyNew||settled){try{renderLog()}catch(e){}}
+  try{renderPairs()}catch(e){}
+  try{$("readyCount").textContent=ready;var _d=$("tsReady");if(_d)_d.textContent=ready;$("meta").textContent="آخر فحص "+fmtTime(now)}catch(e){}
+  if(scanQueued){scanQueued=false;scheduleScan()}
+ }
+ function step(){
+  var sliceEnd=Math.min(idx+3,PAIRS.length);
+  for(;idx<sliceEnd;idx++){
+   var p=PAIRS[idx],pair=p[0];
+   try{
+    if(!enabled[pair]||!candles[pair]||!candles[pair].length)continue;
+    ready++;
+    var rows=candles[pair];
+    var cacheKey=rows.length+"_"+rows[rows.length-1][0]+"_"+rows[rows.length-1][4];
+    if(!entriesCache[pair]||entriesCache[pair].key!==cacheKey)
+     entriesCache[pair]={key:cacheKey,list:entries(pair,rows)};
+    entriesCache[pair].list.forEach(function(e){
+     var key=pair+"|"+e.ts+"|"+e.sign;
+     if(seen[key])return;
+     seen[key]=1;try{localStorage.setItem("scalp50_seen",JSON.stringify(seen))}catch(err){}
+     if(now-e.ts>900||e.ts>now+300)return;
+     var up=usdPer(pair,e.px);
+     e.sdUsd=e.sd*up;
+     e.sl=e.px-e.sign*e.sd;
+     e.lock125=e.px+e.sign*(1.25/up);e.lock175=e.px+e.sign*(1.75/up);
+     e.lock225=e.px+e.sign*(2.25/up);e.lock275=e.px+e.sign*(2.75/up);
+     e.lock325=e.px+e.sign*(3.25/up);
+     var clean={mech:e.mech||1,pair:pair,ts:e.ts,sign:e.sign,px:e.px,sd:e.sd,sdUsd:e.sdUsd,
+      sl:e.sl,lock125:e.lock125,lock175:e.lock175,lock225:e.lock225,
+      lock275:e.lock275,lock325:e.lock325,guards:e.flags?{gen:!!e.flags.SAR_GEN,bbne:!!e.flags.BBNE,poc:!!e.flags.LOC_POC,vol:!!e.flags.VOL_LATE,deep:e.flags.DEEPVOTE+(e.flags.LOC_POC?1:0),strong:e.flags.VOTE_STRONG,di:!!e.flags.DI_DIR}:null};
+     signals.unshift(clean);signals=signals.slice(0,60);anyNew=true;
+     try{localStorage.setItem("scalp50_log",JSON.stringify(signals))}catch(err){}
+     try{renderLog()}catch(err){}try{playSound()}catch(err){}
+     var title=fmtPair(pair)+" — "+(e.sign>0?"شراء":"بيع")+(e.mech===2?" (الطريقة الثانية)":"");
+     var body="سعر الدخول "+fmtPx(pair,e.px)+" | وقف الخسارة "+fmtPx(pair,e.sl)
+       +" | الهدف الأول: حجز الربح عند "+fmtPx(pair,e.lock125)+" — يُحجز الربح ثم يُرفع مع الحركة. الإغلاق في اليوم نفسه.";
+     if(window.AndroidBridge&&AndroidBridge.signal){try{AndroidBridge.signal(title,body)}catch(err){}}
+     else if("Notification" in window&&Notification.permission==="granted")new Notification(title,{body:body});
+    });
+   }catch(err){}
+  }
+  if(idx<PAIRS.length)setTimeout(step,30);else finish();
+ }
+ step();
 }
 function parseCandles(text){
  var lines=text.trim().split("\n"),rows=[];
@@ -698,9 +731,9 @@ function parseCandles(text){
  return rows.map(function(a,i){var r=[last-(rows.length-1-i)*300,a[0],a[1],a[2],a[3]];if(a.length===5)r.push(a[4]);return r});
 }
 window.ScalpRobotSetCandles5=function(key,text){
- var rows=parseCandles(text);if(rows){candles[key]=rows;scan()}};
+ try{var rows=parseCandles(text);if(rows){candles[key]=rows;scheduleScan()}}catch(e){}};
 window.ScalpRobotSetCandles=function(){};window.ScalpRobotSetCandlesH=function(){};
-window.ScalpRobotScan=function(){scan()};
+window.ScalpRobotScan=function(){scheduleScan()};
 window.ScalpRobotSet=function(on){robotOn=!!on;localStorage.setItem("scalp50_on",robotOn?"1":"0");renderRobot();syncBridge()};
 function verNum(v){return v.replace(/\D/g,"")}
 function checkUpdate(){
@@ -710,9 +743,9 @@ function checkUpdate(){
   if(m&&verNum(m[1])>verNum(PAGE_VERSION))location.reload();
  }).catch(function(){});
 }
-document.addEventListener("visibilitychange",function(){if(!document.hidden){checkUpdate();scan()}});
-setInterval(checkUpdate,180000);setInterval(scan,60000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){checkUpdate();scheduleScan()}});
+setInterval(checkUpdate,180000);setInterval(scheduleScan,60000);
 $("ver").textContent="النسخة "+PAGE_VERSION;
-[renderPairs,renderRobot,renderLog,renderSounds,syncBridge,scan].forEach(function(f){try{f()}catch(e){}});
+[renderPairs,renderRobot,renderLog,renderSounds,syncBridge].forEach(function(f){try{f()}catch(e){}});scheduleScan();
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js")}catch(e){}}
 </script></body></html>
