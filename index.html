@@ -1,70 +1,70 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="app-version" content="2026-12-18-v57" />
+<meta name="app-version" content="2026-12-18-v58" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إشارات سكالبينغ للموبايل</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:#070d1a;color:#eef2f8;line-height:1.55}
-header{padding:20px 18px 6px;max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center}
-h1{font-size:26px;margin:0;letter-spacing:.2px}.sub{color:#8ea6c9;font-size:13px}
-main{padding:12px 14px 24px;max-width:760px;margin:auto;display:flex;flex-direction:column;gap:14px}
-.card{background:linear-gradient(160deg,#121e38,#0d1629);border:1px solid #23365e;border-radius:20px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.card h2{font-size:17px;margin:0 0 12px;color:#c7d6f2}
-.hero{border-color:#2f5aa8;background:linear-gradient(160deg,#16294f,#0d1629)}
-.pill{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:800;font-size:15px}
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:radial-gradient(900px 500px at 50% -100px,#1b3260,#070d1a 60%);color:#eef2f8;line-height:1.6;min-height:100vh}
+header{padding:22px 18px 4px;max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:28px;margin:0}.sub{color:#9db4d8;font-size:14px;margin-top:2px}
+main{padding:14px 14px 28px;max-width:760px;margin:auto;display:flex;flex-direction:column;gap:16px}
+.card{background:linear-gradient(165deg,rgba(30,48,86,.85),rgba(13,22,41,.95));border:1px solid #2c4470;border-radius:24px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.card h2{font-size:18px;margin:0 0 14px;color:#dbe7fb}
+.hero{border-color:#3b6bc4;background:linear-gradient(165deg,#1a3468,#0d1629)}
+.pill{display:inline-block;padding:7px 16px;border-radius:999px;font-weight:800;font-size:15px}
 .pill.ok{background:#14532d;color:#4ade80}.pill.off{background:#4c1d1d;color:#f87171}
-button.act{background:#16a34a;color:#fff;border:0;border-radius:14px;padding:15px 18px;font-size:18px;font-weight:800;width:100%;margin-top:14px}
+button.act{background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;border:0;border-radius:16px;padding:16px 18px;font-size:19px;font-weight:800;width:100%;margin-top:16px}
 button.act.stop{background:#334155}
-.muted{color:#8ea6c9;font-size:13px;margin:8px 0 0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.stat{background:#0a1326;border:1px solid #23365e;border-radius:14px;padding:12px;text-align:center}
-.stat b{font-size:20px;display:block}.stat span{color:#8ea6c9;font-size:12px}
-.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
-.pair{display:flex;justify-content:space-between;align-items:center;background:#0a1326;border:1px solid #23365e;border-radius:14px;padding:11px 12px}
-.pair b{font-size:16px}.pair small{color:#8ea6c9;display:block;font-size:12px}
+.muted{color:#9db4d8;font-size:14px;margin:10px 0 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stat{background:rgba(7,13,26,.65);border:1px solid #2c4470;border-radius:16px;padding:14px;text-align:center}
+.stat b{font-size:22px;display:block}.stat span{color:#9db4d8;font-size:13px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.pair{display:flex;justify-content:space-between;align-items:center;background:rgba(7,13,26,.65);border:1px solid #2c4470;border-radius:16px;padding:12px}
+.pair b{font-size:16px}.pair small{color:#9db4d8;display:block;font-size:12px}
 .sw{width:50px;height:28px;border-radius:20px;background:#3a4a6b;border:0;position:relative;flex:none}
 .sw:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
 .sw.on{background:#16a34a}.sw.on:after{transform:translateX(-22px)}
-.sig{background:#0a1326;border:1px solid #2f5aa8;border-radius:16px;padding:16px;margin-bottom:10px}
+.sig{background:rgba(7,13,26,.7);border:1px solid #3b6bc4;border-radius:18px;padding:18px;margin-bottom:12px}
 .sig:last-child{margin-bottom:0}
-.sig h3{margin:0 0 4px;font-size:26px}.buy{color:#4ade80}.sell{color:#f87171}
-.line{display:flex;justify-content:space-between;border-top:1px solid #1e3054;padding:8px 0;font-size:16px}
-.empty{text-align:center;color:#8ea6c9;padding:26px 8px;font-size:16px}
-.sounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}
-.snd{background:#0a1326;color:#eef2f8;border:1px solid #23365e;border-radius:14px;padding:13px;font-size:16px;font-weight:700}
+.sig h3{margin:0 0 4px;font-size:28px}.buy{color:#4ade80}.sell{color:#f87171}
+.line{display:flex;justify-content:space-between;border-top:1px solid #243a63;padding:9px 0;font-size:17px}
+.empty{text-align:center;color:#9db4d8;padding:28px 8px;font-size:17px}
+.sounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.snd{background:rgba(7,13,26,.65);color:#eef2f8;border:1px solid #2c4470;border-radius:14px;padding:14px;font-size:16px;font-weight:700}
 .snd.sel{border-color:#4ade80;color:#4ade80;background:#0f2a1a}
-input[type=range]{width:100%;margin-top:14px;accent-color:#4ade80}
+input[type=range]{width:100%;margin-top:16px;accent-color:#4ade80}
 #ver{text-align:center}
-.guards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.guard{background:#0a1326;border:1px solid #23365e;border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.guards{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.guard{background:rgba(7,13,26,.65);border:1px solid #2c4470;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .guard b{font-size:15px}.ok2{color:#4ade80;font-weight:800}.wait{color:#fbbf24;font-weight:800}
-button.copy{background:#1d4ed8;color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:800;width:100%;margin-top:12px}
+button.copy{background:#1d4ed8;color:#fff;border:0;border-radius:14px;padding:13px 16px;font-size:17px;font-weight:800;width:100%;margin-top:14px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#64748b;margin-inline-end:6px}
 .dot.ready{background:#4ade80}.win{color:#4ade80}.loss{color:#f87171}
 </style></head><body>
-<header><div><h1>إشارات سكالبينغ</h1><div class="sub">إشارة واضحة، دخول يدوي</div></div>
+<header><div><h1>إشارات سكالبينغ</h1><div class="sub">إشارة واضحة، أنت تدخل بنفسك</div></div>
 <div style="display:flex;gap:10px;align-items:center"><button id="bellIcon" aria-label="الإشعارات" style="background:#121e38;border:1px solid #23365e;color:#eef2f8;border-radius:50%;width:48px;height:48px;font-size:22px">🔔</button><span id="robotState" class="pill ok">يشتغل ويراقب</span></div></header>
 <main>
-<section class="card hero"><h2>آخر إشارة</h2><div id="latest"><div class="empty">لا إشارة بعد.</div></div></section>
-<section class="card"><h2>الحراس</h2><div class="guards" id="guards"><div class="guard"><b>الاتجاه العام</b><span class="wait">ينتظر</span></div><div class="guard"><b>بولينجر مو متطرف</b><span class="wait">ينتظر</span></div><div class="guard"><b>نقطة التحكم</b><span class="wait">ينتظر</span></div><div class="guard"><b>حارس الحجم</b><span class="wait">ينتظر</span></div></div><p class="muted" id="guardNote">حالة حراس آخر إشارة.</p></section>
-<section class="card"><h2>سجل اليوم</h2><div class="stats"><div class="stat"><b id="todayWin" class="win">0</b><span>ربح اليوم</span></div><div class="stat"><b id="todayLoss" class="loss">0</b><span>خسارة اليوم</span></div><div class="stat"><b id="todayOpen">0</b><span>مفتوحة</span></div><div class="stat"><b id="liveStatus">—</b><span>حالة المفتوحة الآن</span></div></div></section>
+<section class="card hero"><h2>آخر إشارة</h2><div id="latest"><div class="empty">ماكو إشارة بعد.</div></div></section>
+<section class="card"><h2>شروط الدخول</h2><div class="guards" id="guards"><div class="guard"><b>الاتجاه ويا الصفقة</b><span class="wait">بعد</span></div><div class="guard"><b>السعر مو بالطرف</b><span class="wait">بعد</span></div><div class="guard"><b>مكان مهم أمس</b><span class="wait">بعد</span></div><div class="guard"><b>الحركة قوية</b><span class="wait">بعد</span></div></div><p class="muted" id="guardNote">هاي شروط آخر إشارة.</p></section>
+<section class="card"><h2>اليوم</h2><div class="stats"><div class="stat"><b id="todayWin" class="win">0</b><span>ربح</span></div><div class="stat"><b id="todayLoss" class="loss">0</b><span>خسارة</span></div><div class="stat"><b id="todayOpen">0</b><span>مفتوحة</span></div><div class="stat"><b id="liveStatus">—</b><span>المفتوحة هسه</span></div></div></section>
 <section class="card"><h2>الروبوت</h2>
-<div class="stats"><div class="stat"><b id="readyCount">0</b><span>زوج جاهز</span></div>
-<div class="stat"><b id="pairCount">46</b><span>زوج مراقب</span></div><div class="stat"><b id="todayCount">0</b><span>إشارة اليوم</span></div><div class="stat"><b id="openState">لا صفقة</b><span>حالة آخر إشارة</span></div></div>
-<p class="muted" id="meta">الأزواج ظاهرة، البيانات تصل من الهاتف…</p>
-<button class="act" id="toggleBtn">إيقاف الروبوت</button></section>
+<div class="stats"><div class="stat"><b id="readyCount">0</b><span>جاهز</span></div>
+<div class="stat"><b id="pairCount">46</b><span>نراقب</span></div><div class="stat"><b id="todayCount">0</b><span>إشارات اليوم</span></div><div class="stat"><b id="openState">ماكو</b><span>آخر إشارة</span></div></div>
+<p class="muted" id="meta">الأزواج جاهزة، ننتظر الأسعار…</p>
+<button class="act" id="toggleBtn">وقّف</button></section>
 <section class="card" id="soundPanel" style="display:none"><h2>صوت الإشعار</h2>
 <div class="sounds" id="sounds"></div>
 <input type="range" id="vol" min="0" max="100" value="80">
-<button class="act" id="bell">تجربة الصوت والإشعار</button>
-<p class="muted">هذا صوت التطبيق من يكون مفتوح. صوت إشعار الهاتف نفسه من إعدادات الهاتف.</p></section>
-<section class="card"><h2>الأزواج</h2><p class="muted">الرئيسية والثانوية مفحوصة جزئياً، والإضافية بنفس القواعد بدون فحص طويل.</p><div class="pairs" id="pairs"></div></section>
-<section class="card"><h2>سجل الإشارات</h2><div id="log"><div class="empty">لا إشارة بعد.</div></div></section>
+<button class="act" id="bell">جرّب الصوت</button>
+<p class="muted">الصوت يشتغل والتطبيق مفتوح.</p></section>
+<section class="card"><h2>الأزواج</h2><p class="muted">كل الأزواج شغالة بنفس الطريقة.</p><div class="pairs" id="pairs"></div></section>
+<section class="card"><h2>الإشارات اللي إجت</h2><div id="log"><div class="empty">ماكو إشارة بعد.</div></div></section>
 <p class="muted" id="ver"></p>
 </main>
 <script>
-(function(){try{var cur="2026-12-18-v57";
+(function(){try{var cur="2026-12-18-v58";
 function vn(v){return v.replace(/\D/g,"")}
 function chk(){fetch(location.href.split("?")[0]+"?v="+Date.now(),{cache:"no-store"})
 .then(function(r){return r.text()}).then(function(t){
@@ -76,7 +76,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(
 }catch(e){}})();
 </script>
 <script>
-var PAGE_VERSION="2026-12-18-v57";window.ScalpPageVersion=PAGE_VERSION;
+var PAGE_VERSION="2026-12-18-v58";window.ScalpPageVersion=PAGE_VERSION;
 var PAIRS=[["EURUSD","رئيسي"],["GBPUSD","رئيسي"],["USDJPY","رئيسي"],["AUDUSD","رئيسي"],["NZDUSD","رئيسي"],["USDCHF","رئيسي"],["USDCAD","رئيسي"],["EURGBP","ثانوي"],["EURJPY","ثانوي"],["EURAUD","ثانوي"],["EURNZD","ثانوي"],["EURCHF","ثانوي"],["EURCAD","ثانوي"],["GBPJPY","ثانوي"],["GBPAUD","ثانوي"],["GBPNZD","ثانوي"],["GBPCHF","ثانوي"],["GBPCAD","ثانوي"],["AUDJPY","ثانوي"],["AUDNZD","ثانوي"],["AUDCHF","ثانوي"],["AUDCAD","ثانوي"],["NZDJPY","ثانوي"],["NZDCHF","ثانوي"],["NZDCAD","ثانوي"],["CHFJPY","ثانوي"],["CADJPY","ثانوي"],["CADCHF","ثانوي"]].concat([["USDSEK","إضافي"],["USDNOK","إضافي"],["USDDKK","إضافي"],["USDPLN","إضافي"],["USDMXN","إضافي"],["USDZAR","إضافي"],["USDTRY","إضافي"],["USDSGD","إضافي"],["USDHKD","إضافي"],["EURSEK","إضافي"],["EURNOK","إضافي"],["EURPLN","إضافي"],["EURTRY","إضافي"],["EURSGD","إضافي"],["GBPSEK","إضافي"],["GBPSGD","إضافي"],["AUDSGD","إضافي"],["SGDJPY","إضافي"]]);
 var $=function(id){return document.getElementById(id)};
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
@@ -96,7 +96,7 @@ function syncBridge(){
  }
 }
 function renderPairs(){
- $("pairs").innerHTML=PAIRS.map(function(p){var ready=candles[p[0]]&&candles[p[0]].length>=60;return '<div class="pair"><div><b><span class="dot '+(ready?'ready':'')+'"></span>'+fmtPair(p[0])+'</b><small>'+p[1]+' — '+(ready?'جاهز':'ينتظر بيانات')+'</small></div><button class="sw '+(enabled[p[0]]?"on":"")+'" data-p="'+p[0]+'"></button></div>'}).join("");
+ $("pairs").innerHTML=PAIRS.map(function(p){var ready=candles[p[0]]&&candles[p[0]].length>=60;return '<div class="pair"><div><b><span class="dot '+(ready?'ready':'')+'"></span>'+fmtPair(p[0])+'</b><small>'+p[1]+' — '+(ready?'جاهز':'بعد الأسعار')+'</small></div><button class="sw '+(enabled[p[0]]?"on":"")+'" data-p="'+p[0]+'"></button></div>'}).join("");
  Array.prototype.forEach.call(document.querySelectorAll(".sw"),function(b){b.onclick=function(){enabled[b.dataset.p]=!enabled[b.dataset.p];localStorage.setItem("scalp50_pairs",JSON.stringify(enabled));renderPairs()}});
  syncBridge();renderCounts();
 }
@@ -105,31 +105,31 @@ function sigHtml(s,idx){
  var buy=s.sign>0;
  function lockLine(label,v){return v?'<div class="line"><span>'+label+'</span><b>'+fmtPx(s.pair,v)+'</b></div>':""}
  return '<div class="sig"><h3 class="'+(buy?"buy":"sell")+'">'+fmtPair(s.pair)+" — "+(buy?"شراء":"بيع")+'</h3>'
- +'<div class="muted">'+fmtTime(s.ts)+(s.mech?' — آلية '+(s.mech===2?'نقطة التحكم':'الأولى'):'')+'</div>'
- +'<div class="line"><span>الدخول</span><b>'+fmtPx(s.pair,s.px)+'</b></div>'
- +'<div class="line"><span>الستوب</span><b>'+fmtPx(s.pair,s.sl)+" ("+s.sdUsd.toFixed(2)+"$)</b></div>"
- +lockLine("قفل 1.25$",s.lock125)
- +lockLine("قفل 1.75$",s.lock175)
- +lockLine("قفل 2.25$",s.lock225)
- +lockLine("قفل 2.75$",s.lock275)
- +lockLine("قفل 3.25$",s.lock325)
+ +'<div class="muted">'+fmtTime(s.ts)+(s.mech?' — '+(s.mech===2?'الطريقة الثانية':'الطريقة الأولى'):'')+'</div>'
+ +'<div class="line"><span>ادخل عند</span><b>'+fmtPx(s.pair,s.px)+'</b></div>'
+ +'<div class="line"><span>الوقف</span><b>'+fmtPx(s.pair,s.sl)+" ("+s.sdUsd.toFixed(2)+"$)</b></div>"
+ +lockLine("احجز 1.25$ عند",s.lock125)
+ +lockLine("احجز 1.75$ عند",s.lock175)
+ +lockLine("احجز 2.25$ عند",s.lock225)
+ +lockLine("احجز 2.75$ عند",s.lock275)
+ +lockLine("احجز 3.25$ عند",s.lock325)
  +(s.status?'<div class="line"><span>الحالة</span><b class="'+(s.status==='ربح'?'win':s.status==='خسارة'?'loss':'')+'">'+s.status+'</b></div>':'')
- +'<button class="copy" data-copy="'+(idx||0)+'">نسخ الإشارة</button>'
- +'<p class="muted">من يوصل الربح دولار وربع حرّك الستوب لقفل الدولار وربع، وبعدها كل ما يصعد نص دولار ارفع القفل وياه وضل احجز وراه. أغلق نفس اليوم، ما تبات.</p></div>';
+ +'<button class="copy" data-copy="'+(idx||0)+'">انسخها</button>'
+ +'<p class="muted">إذا ربحت دولار وربع، احجزها. إذا صعدت أكثر، احجز وراها. سكّرها بنفس اليوم.</p></div>';
 }
 function renderCounts(){
  $("pairCount").textContent=PAIRS.filter(function(p){return enabled[p[0]]}).length;
  var today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Baghdad"});
  var n=signals.filter(function(s){return new Date(s.ts*1000).toLocaleDateString("en-CA",{timeZone:"Asia/Baghdad"})===today}).length;
  $("todayCount").textContent=n;
- $("openState").textContent=signals.length?fmtPair(signals[0].pair)+" "+(signals[0].sign>0?"شراء":"بيع"):"لا صفقة";
+ $("openState").textContent=signals.length?fmtPair(signals[0].pair)+" "+(signals[0].sign>0?"شراء":"بيع"):"ماكو";
 }
-function guardHtml(name,ok){return '<div class="guard"><b>'+name+'</b><span class="'+(ok===null?'wait':ok?'ok2':'loss')+'">'+(ok===null?'ينتظر':ok?'يمر':'يمنع')+'</span></div>'}
+function guardHtml(name,ok){return '<div class="guard"><b>'+name+'</b><span class="'+(ok===null?'wait':ok?'ok2':'loss')+'">'+(ok===null?'بعد':ok?'تمام':'ما يصير')+'</span></div>'}
 function renderGuards(){
  var s=signals[0],g=s&&s.guards?s.guards:null;
- $("guards").innerHTML=guardHtml("الاتجاه العام",g?g.gen:null)+guardHtml("بولينجر مو متطرف",g?g.bbne:null)
-  +guardHtml("نقطة التحكم",g?g.poc:null)+guardHtml("حارس الحجم",g?g.vol:null);
- $("guardNote").textContent=s?("حراس آخر إشارة: "+fmtPair(s.pair)):"لا إشارة بعد، الحراس ينتظرون.";
+ $("guards").innerHTML=guardHtml("الاتجاه ويا الصفقة",g?g.gen:null)+guardHtml("السعر مو بالطرف",g?g.bbne:null)
+  +guardHtml("مكان مهم أمس",g?g.poc:null)+guardHtml("الحركة قوية",g?g.vol:null);
+ $("guardNote").textContent=s?("شروط آخر إشارة: "+fmtPair(s.pair)):"ماكو إشارة بعد.";
 }
 function renderToday(){
  var today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Baghdad"});
@@ -144,14 +144,14 @@ function renderToday(){
   var rows=candles[open.pair],cur=rows[rows.length-1][4];
   var profit=(cur-open.px)*open.sign*usdPer(open.pair,open.px);
   $("liveStatus").textContent=fmtPair(open.pair)+" "+(profit>=0?"+":"")+profit.toFixed(2)+"$";
- }else $("liveStatus").textContent=open?fmtPair(open.pair)+" مفتوحة":"لا مفتوحة";
+ }else $("liveStatus").textContent=open?fmtPair(open.pair)+" مفتوحة":"ماكو مفتوحة";
 }
 function bindCopy(){
  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"),function(b){
   b.onclick=function(){var s=signals[parseInt(b.dataset.copy,10)];if(!s)return;
-   var txt=fmtPair(s.pair)+" — "+(s.sign>0?"شراء":"بيع")+"\nالدخول "+fmtPx(s.pair,s.px)
-    +"\nالستوب "+fmtPx(s.pair,s.sl)+"\nقفل دولار وربع "+fmtPx(s.pair,s.lock125);
-   function done(){b.textContent="اننسخت ✓";setTimeout(function(){b.textContent="نسخ الإشارة"},1500)}
+   var txt=fmtPair(s.pair)+" — "+(s.sign>0?"شراء":"بيع")+"\nادخل عند "+fmtPx(s.pair,s.px)
+    +"\nالوقف "+fmtPx(s.pair,s.sl)+"\nاحجز دولار وربع عند "+fmtPx(s.pair,s.lock125);
+   function done(){b.textContent="اننسخت";setTimeout(function(){b.textContent="انسخها"},1500)}
    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(done);
    else{var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
     try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done()}}});
@@ -164,13 +164,13 @@ function renderLog(){renderCounts();renderGuards();renderToday();
 function renderRobot(){
  $("robotState").textContent=robotOn?"يشتغل ويراقب":"متوقف";
  $("robotState").className="pill "+(robotOn?"ok":"off");$("toggleBtn").className="act"+(robotOn?" stop":"");
- $("toggleBtn").textContent=robotOn?"إيقاف الروبوت":"تشغيل الروبوت";
+ $("toggleBtn").textContent=robotOn?"وقّف":"شغّل";
 }
 $("bellIcon").onclick=function(){var el=$("soundPanel");el.style.display=el.style.display==="none"?"block":"none";if(el.style.display==="block")el.scrollIntoView({behavior:"smooth"})};
 $("toggleBtn").onclick=function(){robotOn=!robotOn;localStorage.setItem("scalp50_on",robotOn?"1":"0");renderRobot();syncBridge()};
 $("bell").onclick=function(){playSound();
- if(window.AndroidBridge&&AndroidBridge.signal){try{AndroidBridge.signal("إشارة اختبار","هذا إشعار اختبار من تطبيق إشارات سكالبينغ. مو صفقة، لا تنفذها.")}catch(e){}}
- else if("Notification" in window){Notification.requestPermission().then(function(p){if(p==="granted")new Notification("إشارة اختبار",{body:"هذا إشعار اختبار. مو صفقة."})})}
+ if(window.AndroidBridge&&AndroidBridge.signal){try{AndroidBridge.signal("إشارة اختبار","هذا اختبار بس، مو صفقة.")}catch(e){}}
+ else if("Notification" in window){Notification.requestPermission().then(function(p){if(p==="granted")new Notification("إشارة اختبار",{body:"هذا اختبار بس، مو صفقة."})})}
 };
 /* notification sound choices (in-page) */
 var SOUNDS=[["bell","جرس"],["beep","صفارة"],["soft","هادئة"],["none","بدون صوت"]];
@@ -605,13 +605,13 @@ function scan(){
    e.lock325=e.px+e.sign*(3.25/up);
    var clean={mech:e.mech||1,pair:pair,ts:e.ts,sign:e.sign,px:e.px,sd:e.sd,sdUsd:e.sdUsd,
     sl:e.sl,lock125:e.lock125,lock175:e.lock175,lock225:e.lock225,
-    lock275:e.lock275,lock325:e.lock325};
+    lock275:e.lock275,lock325:e.lock325,guards:e.flags?{gen:!!e.flags.SAR_GEN,bbne:!!e.flags.BBNE,poc:!!e.flags.LOC_POC,vol:!!e.flags.VOL_LATE}:null};
    signals.unshift(clean);signals=signals.slice(0,60);
    localStorage.setItem("scalp50_log",JSON.stringify(signals));
    renderLog();playSound();
-   var title=fmtPair(pair)+" — "+(e.sign>0?"شراء":"بيع")+(e.mech===2?" (نقطة التحكم)":"");
+   var title=fmtPair(pair)+" — "+(e.sign>0?"شراء":"بيع")+(e.mech===2?" (الطريقة الثانية)":"");
    var body="دخول "+fmtPx(pair,e.px)+" | ستوب "+fmtPx(pair,e.sl)
-     +" | قفل دولار وربع "+fmtPx(pair,e.lock125)+" وبعدها احجز وراها. ما تبات.";
+     +" | احجز دولار وربع عند "+fmtPx(pair,e.lock125)+" وبعدها احجز وراها. سكّرها بنفس اليوم.";
    if(window.AndroidBridge&&AndroidBridge.signal){try{AndroidBridge.signal(title,body)}catch(err){}}
    else if("Notification" in window&&Notification.permission==="granted")new Notification(title,{body:body});
   });}catch(err){}
