@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="app-version" content="2026-12-18-v56" />
+<meta name="app-version" content="2026-12-18-v57" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إشارات سكالبينغ للموبايل</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -47,12 +47,12 @@ button.copy{background:#1d4ed8;color:#fff;border:0;border-radius:12px;padding:12
 <div style="display:flex;gap:10px;align-items:center"><button id="bellIcon" aria-label="الإشعارات" style="background:#121e38;border:1px solid #23365e;color:#eef2f8;border-radius:50%;width:48px;height:48px;font-size:22px">🔔</button><span id="robotState" class="pill ok">يشتغل ويراقب</span></div></header>
 <main>
 <section class="card hero"><h2>آخر إشارة</h2><div id="latest"><div class="empty">لا إشارة بعد.</div></div></section>
-<section class="card"><h2>الحراس</h2><div class="guards" id="guards"></div><p class="muted" id="guardNote">حالة حراس آخر إشارة.</p></section>
+<section class="card"><h2>الحراس</h2><div class="guards" id="guards"><div class="guard"><b>الاتجاه العام</b><span class="wait">ينتظر</span></div><div class="guard"><b>بولينجر مو متطرف</b><span class="wait">ينتظر</span></div><div class="guard"><b>نقطة التحكم</b><span class="wait">ينتظر</span></div><div class="guard"><b>حارس الحجم</b><span class="wait">ينتظر</span></div></div><p class="muted" id="guardNote">حالة حراس آخر إشارة.</p></section>
 <section class="card"><h2>سجل اليوم</h2><div class="stats"><div class="stat"><b id="todayWin" class="win">0</b><span>ربح اليوم</span></div><div class="stat"><b id="todayLoss" class="loss">0</b><span>خسارة اليوم</span></div><div class="stat"><b id="todayOpen">0</b><span>مفتوحة</span></div><div class="stat"><b id="liveStatus">—</b><span>حالة المفتوحة الآن</span></div></div></section>
 <section class="card"><h2>الروبوت</h2>
-<div class="stats"><div class="stat"><b id="readyCount">—</b><span>زوج جاهز</span></div>
-<div class="stat"><b id="pairCount">—</b><span>زوج مراقب</span></div><div class="stat"><b id="todayCount">0</b><span>إشارة اليوم</span></div><div class="stat"><b id="openState">لا صفقة</b><span>حالة آخر إشارة</span></div></div>
-<p class="muted" id="meta">جارٍ تجهيز البيانات…</p>
+<div class="stats"><div class="stat"><b id="readyCount">0</b><span>زوج جاهز</span></div>
+<div class="stat"><b id="pairCount">46</b><span>زوج مراقب</span></div><div class="stat"><b id="todayCount">0</b><span>إشارة اليوم</span></div><div class="stat"><b id="openState">لا صفقة</b><span>حالة آخر إشارة</span></div></div>
+<p class="muted" id="meta">الأزواج ظاهرة، البيانات تصل من الهاتف…</p>
 <button class="act" id="toggleBtn">إيقاف الروبوت</button></section>
 <section class="card" id="soundPanel" style="display:none"><h2>صوت الإشعار</h2>
 <div class="sounds" id="sounds"></div>
@@ -64,7 +64,19 @@ button.copy{background:#1d4ed8;color:#fff;border:0;border-radius:12px;padding:12
 <p class="muted" id="ver"></p>
 </main>
 <script>
-var PAGE_VERSION="2026-12-18-v56";window.ScalpPageVersion=PAGE_VERSION;
+(function(){try{var cur="2026-12-18-v57";
+function vn(v){return v.replace(/\D/g,"")}
+function chk(){fetch(location.href.split("?")[0]+"?v="+Date.now(),{cache:"no-store"})
+.then(function(r){return r.text()}).then(function(t){
+var m=t.match(/app-version" content="([^"]+)"/);
+if(m&&vn(m[1])>vn(cur))location.replace(location.href.split("?")[0]+"?v="+Date.now());
+}).catch(function(){})}
+setTimeout(chk,4000);setInterval(chk,180000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});
+}catch(e){}})();
+</script>
+<script>
+var PAGE_VERSION="2026-12-18-v57";window.ScalpPageVersion=PAGE_VERSION;
 var PAIRS=[["EURUSD","رئيسي"],["GBPUSD","رئيسي"],["USDJPY","رئيسي"],["AUDUSD","رئيسي"],["NZDUSD","رئيسي"],["USDCHF","رئيسي"],["USDCAD","رئيسي"],["EURGBP","ثانوي"],["EURJPY","ثانوي"],["EURAUD","ثانوي"],["EURNZD","ثانوي"],["EURCHF","ثانوي"],["EURCAD","ثانوي"],["GBPJPY","ثانوي"],["GBPAUD","ثانوي"],["GBPNZD","ثانوي"],["GBPCHF","ثانوي"],["GBPCAD","ثانوي"],["AUDJPY","ثانوي"],["AUDNZD","ثانوي"],["AUDCHF","ثانوي"],["AUDCAD","ثانوي"],["NZDJPY","ثانوي"],["NZDCHF","ثانوي"],["NZDCAD","ثانوي"],["CHFJPY","ثانوي"],["CADJPY","ثانوي"],["CADCHF","ثانوي"]].concat([["USDSEK","إضافي"],["USDNOK","إضافي"],["USDDKK","إضافي"],["USDPLN","إضافي"],["USDMXN","إضافي"],["USDZAR","إضافي"],["USDTRY","إضافي"],["USDSGD","إضافي"],["USDHKD","إضافي"],["EURSEK","إضافي"],["EURNOK","إضافي"],["EURPLN","إضافي"],["EURTRY","إضافي"],["EURSGD","إضافي"],["GBPSEK","إضافي"],["GBPSGD","إضافي"],["AUDSGD","إضافي"],["SGDJPY","إضافي"]]);
 var $=function(id){return document.getElementById(id)};
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
@@ -88,6 +100,7 @@ function renderPairs(){
  Array.prototype.forEach.call(document.querySelectorAll(".sw"),function(b){b.onclick=function(){enabled[b.dataset.p]=!enabled[b.dataset.p];localStorage.setItem("scalp50_pairs",JSON.stringify(enabled));renderPairs()}});
  syncBridge();renderCounts();
 }
+try{renderPairs()}catch(e){}
 function sigHtml(s,idx){
  var buy=s.sign>0;
  function lockLine(label,v){return v?'<div class="line"><span>'+label+'</span><b>'+fmtPx(s.pair,v)+'</b></div>':""}
@@ -579,7 +592,7 @@ function scan(){
   var cacheKey=rows.length+"_"+rows[rows.length-1][0]+"_"+rows[rows.length-1][4];
   if(!entriesCache[pair]||entriesCache[pair].key!==cacheKey)
    entriesCache[pair]={key:cacheKey,list:entries(pair,rows)};
-  entriesCache[pair].list.forEach(function(e){
+  try{entriesCache[pair].list.forEach(function(e){
    var key=pair+"|"+e.ts+"|"+e.sign;
    if(seen[key])return;
    seen[key]=1;localStorage.setItem("scalp50_seen",JSON.stringify(seen));
@@ -601,14 +614,15 @@ function scan(){
      +" | قفل دولار وربع "+fmtPx(pair,e.lock125)+" وبعدها احجز وراها. ما تبات.";
    if(window.AndroidBridge&&AndroidBridge.signal){try{AndroidBridge.signal(title,body)}catch(err){}}
    else if("Notification" in window&&Notification.permission==="granted")new Notification(title,{body:body});
-  });
+  });}catch(err){}
  });
  settleSignals();renderLog();renderPairs();
  $("readyCount").textContent=ready;$("meta").textContent="آخر فحص "+fmtTime(now);
 }
 function parseCandles(text){
  var lines=text.trim().split("\n"),rows=[];
- lines.forEach(function(l){var a=l.split(",").map(Number);
+ lines.forEach(function(l){var a=l.split(/[,;\s]+/).filter(Boolean).map(Number);
+  if(a.length>=5&&a[0]>1e9)a=a.slice(1);
   if((a.length===4||a.length===5)&&a.slice(0,4).every(function(x){return x>0}))rows.push(a)});
  if(rows.length<60)return null;
  rows=rows.slice(0,-1);
@@ -631,6 +645,6 @@ function checkUpdate(){
 document.addEventListener("visibilitychange",function(){if(!document.hidden){checkUpdate();scan()}});
 setInterval(checkUpdate,180000);setInterval(scan,60000);
 $("ver").textContent="النسخة "+PAGE_VERSION;
-renderPairs();renderRobot();renderLog();renderSounds();syncBridge();scan();
+[renderPairs,renderRobot,renderLog,renderSounds,syncBridge,scan].forEach(function(f){try{f()}catch(e){}});
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js")}catch(e){}}
 </script></body></html>
