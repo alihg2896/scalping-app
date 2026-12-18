@@ -1,45 +1,50 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="app-version" content="2026-12-18-v52" />
+<meta name="app-version" content="2026-12-18-v53" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إشارات سكالبينغ للموبايل</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-*{box-sizing:border-box}body{font-family:sans-serif;margin:0;background:#0e1420;color:#eef2f8;line-height:1.6}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px;background:#16203a;position:sticky;top:0}
-h1{font-size:23px;margin:0}.sub{color:#9fb3d1;font-size:13px}
-.bell{background:#22345c;color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:22px}
-main{padding:14px;max-width:760px;margin:auto}
-.card{background:#182440;border:1px solid #2a3d66;border-radius:16px;padding:16px;margin-bottom:14px}
-.status{font-size:20px;font-weight:700}.ok{color:#4ade80}.off{color:#f87171}
-.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:9px}
-.pair{display:flex;justify-content:space-between;align-items:center;background:#101a30;border:1px solid #2a3d66;border-radius:12px;padding:10px}
-.pair small{color:#9fb3d1;display:block}
-.sw{width:46px;height:26px;border-radius:20px;background:#3a4a6b;border:0;position:relative;flex:none}
-.sw:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
-.sw.on{background:#16a34a}.sw.on:after{transform:translateX(-20px)}
-.sig{background:#101a30;border:1px solid #2a3d66;border-radius:14px;padding:13px;margin-bottom:10px}
-.sig h3{margin:0 0 4px;font-size:19px}.buy{color:#4ade80}.sell{color:#f87171}
-.line{display:flex;justify-content:space-between;border-top:1px solid #24365c;padding:5px 0}
-.muted{color:#9fb3d1;font-size:13px}.empty{text-align:center;color:#9fb3d1;padding:22px}
-button.act{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-size:16px;width:100%}
+*{box-sizing:border-box}body{font-family:sans-serif;margin:0;background:#0b1120;color:#eef2f8;line-height:1.55}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:#131e36;position:sticky;top:0;z-index:5;border-bottom:1px solid #24365c}
+h1{font-size:22px;margin:0}.sub{color:#9fb3d1;font-size:13px;margin-top:2px}
+.bell{background:#2563eb;color:#fff;border:0;border-radius:14px;min-width:92px;height:52px;font-size:17px;font-weight:700;padding:0 14px;flex:none}
+main{padding:14px;max-width:760px;margin:auto;display:flex;flex-direction:column;gap:14px}
+.card{background:#141f3a;border:1px solid #263a63;border-radius:18px;padding:16px}
+.card h2{font-size:18px;margin:0 0 10px}
+.statusRow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.status{font-size:20px;font-weight:800}.ok{color:#4ade80}.off{color:#f87171}
+button.act{background:#16a34a;color:#fff;border:0;border-radius:14px;padding:14px 18px;font-size:18px;font-weight:800;width:100%;margin-top:12px}
+.muted{color:#9fb3d1;font-size:13px;margin:6px 0 0}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+.pair{display:flex;justify-content:space-between;align-items:center;background:#0e1730;border:1px solid #263a63;border-radius:14px;padding:11px 12px}
+.pair b{font-size:16px}.pair small{color:#9fb3d1;display:block;font-size:12px}
+.sw{width:50px;height:28px;border-radius:20px;background:#3a4a6b;border:0;position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:#16a34a}.sw.on:after{transform:translateX(-22px)}
+.sig{background:#0e1730;border:1px solid #263a63;border-radius:14px;padding:13px;margin-bottom:10px}
+.sig:last-child{margin-bottom:0}
+.sig h3{margin:0 0 4px;font-size:20px}.buy{color:#4ade80}.sell{color:#f87171}
+.line{display:flex;justify-content:space-between;border-top:1px solid #22345c;padding:6px 0}
+.empty{text-align:center;color:#9fb3d1;padding:18px 8px}
+#ver{text-align:center;padding-bottom:8px}
 </style></head><body>
-<header><div><h1>إشارات سكالبينغ</h1><div class="sub">الصيغة المدموجة: التصويت العميق والسار ونقطة التحكم — قفل دولار وربع ونحجز وراها</div></div>
-<button id="bell" class="bell" title="الإشعارات">🔔</button></header>
+<header><div><h1>إشارات سكالبينغ</h1><div class="sub">قفل دولار وربع ونحجز وراها — إشارات لندن الصبح</div></div>
+<button id="bell" class="bell" title="اختبار الإشعارات">🔔 تنبيهات</button></header>
 <main>
-<section class="card"><div class="status">الروبوت: <span id="robotState" class="ok">يشتغل ويراقب</span></div>
+<section class="card"><div class="statusRow"><div class="status">الروبوت: <span id="robotState" class="ok">يشتغل ويراقب</span></div></div>
 <p class="muted" id="meta">جارٍ تجهيز البيانات…</p>
-<p class="muted">الدخول بلندن الصبح، والستوب من مدى أمس. من يوصل الربح دولار وربع نقفله ونضل نحجز وراها كل ما يصعد. ما تبات الصفقة أبداً. الإشارة للمراجعة والدخول اليدوي في MT5 فقط.</p>
+<p class="muted">إشارة للمراجعة والدخول اليدوي في MT5 فقط. ما تبات الصفقة.</p>
 <button class="act" id="toggleBtn">إيقاف الروبوت</button></section>
 <section class="card"><h2>آخر إشارة</h2><div id="latest"><div class="empty">لا إشارة بعد — الإشارات تجي بوقت لندن الصبح.</div></div></section>
-<section class="card"><h2>الأزواج</h2>
-<p class="muted">الأزواج الـ28 كلها موجودة. فعّل أو أوقف أي زوج.</p>
+<section class="card"><h2>الأزواج (28)</h2>
+<p class="muted">فعّل أو أوقف أي زوج.</p>
 <div class="pairs" id="pairs"></div></section>
 <section class="card"><h2>سجل الإشارات</h2><div id="log"><div class="empty">لا إشارة بعد.</div></div></section>
 <p class="muted" id="ver"></p>
 </main>
 <script>
-var PAGE_VERSION="2026-12-18-v52";window.ScalpPageVersion=PAGE_VERSION;
+var PAGE_VERSION="2026-12-18-v53";window.ScalpPageVersion=PAGE_VERSION;
 var PAIRS=[["EURUSD","رئيسي"],["GBPUSD","رئيسي"],["USDJPY","رئيسي"],["AUDUSD","رئيسي"],["NZDUSD","رئيسي"],["USDCHF","رئيسي"],["USDCAD","رئيسي"],["EURGBP","ثانوي"],["EURJPY","ثانوي"],["EURAUD","ثانوي"],["EURNZD","ثانوي"],["EURCHF","ثانوي"],["EURCAD","ثانوي"],["GBPJPY","ثانوي"],["GBPAUD","ثانوي"],["GBPNZD","ثانوي"],["GBPCHF","ثانوي"],["GBPCAD","ثانوي"],["AUDJPY","ثانوي"],["AUDNZD","ثانوي"],["AUDCHF","ثانوي"],["AUDCAD","ثانوي"],["NZDJPY","ثانوي"],["NZDCHF","ثانوي"],["NZDCAD","ثانوي"],["CHFJPY","ثانوي"],["CADJPY","ثانوي"],["CADCHF","ثانوي"]];
 var $=function(id){return document.getElementById(id)};
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
