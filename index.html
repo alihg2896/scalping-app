@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="app-version" content="2026-12-18-v51" />
+<meta name="app-version" content="2026-12-18-v52" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إشارات سكالبينغ للموبايل</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -24,7 +24,7 @@ main{padding:14px;max-width:760px;margin:auto}
 .muted{color:#9fb3d1;font-size:13px}.empty{text-align:center;color:#9fb3d1;padding:22px}
 button.act{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-size:16px;width:100%}
 </style></head><body>
-<header><div><h1>إشارات سكالبينغ</h1><div class="sub">آليتين: التصويت العميق والسار + نقطة التحكم — قفل دولار وربع ونحجز وراها</div></div>
+<header><div><h1>إشارات سكالبينغ</h1><div class="sub">الصيغة المدموجة: التصويت العميق والسار ونقطة التحكم — قفل دولار وربع ونحجز وراها</div></div>
 <button id="bell" class="bell" title="الإشعارات">🔔</button></header>
 <main>
 <section class="card"><div class="status">الروبوت: <span id="robotState" class="ok">يشتغل ويراقب</span></div>
@@ -39,7 +39,7 @@ button.act{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:11p
 <p class="muted" id="ver"></p>
 </main>
 <script>
-var PAGE_VERSION="2026-12-18-v51";window.ScalpPageVersion=PAGE_VERSION;
+var PAGE_VERSION="2026-12-18-v52";window.ScalpPageVersion=PAGE_VERSION;
 var PAIRS=[["EURUSD","رئيسي"],["GBPUSD","رئيسي"],["USDJPY","رئيسي"],["AUDUSD","رئيسي"],["NZDUSD","رئيسي"],["USDCHF","رئيسي"],["USDCAD","رئيسي"],["EURGBP","ثانوي"],["EURJPY","ثانوي"],["EURAUD","ثانوي"],["EURNZD","ثانوي"],["EURCHF","ثانوي"],["EURCAD","ثانوي"],["GBPJPY","ثانوي"],["GBPAUD","ثانوي"],["GBPNZD","ثانوي"],["GBPCHF","ثانوي"],["GBPCAD","ثانوي"],["AUDJPY","ثانوي"],["AUDNZD","ثانوي"],["AUDCHF","ثانوي"],["AUDCAD","ثانوي"],["NZDJPY","ثانوي"],["NZDCHF","ثانوي"],["NZDCAD","ثانوي"],["CHFJPY","ثانوي"],["CADJPY","ثانوي"],["CADCHF","ثانوي"]];
 var $=function(id){return document.getElementById(id)};
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
@@ -165,6 +165,9 @@ function adxSeries(H,L,C){var n=C.length,out=new Array(n).fill(0),sp=0,sm=0,tr=0
   var s=0,win=dxs.slice(-14);win.forEach(function(x){s+=x});
   out[i]=s/Math.min(14,dxs.length)}
  return out}
+function atrSeries(H,L,C){var n=C.length,out=new Array(n),e=null;
+ for(var i=0;i<n;i++){var tr=i===0?H[0]-L[0]:Math.max(H[i]-L[i],Math.abs(H[i]-C[i-1]),Math.abs(L[i]-C[i-1]));
+  e=e===null?tr:(e*13+tr)/14;out[i]=e}return out}
 function haSeries(O,H,L,C){var n=C.length,hao=new Array(n),hac=new Array(n),hah=new Array(n),hal=new Array(n);
  for(var i=0;i<n;i++){hac[i]=(O[i]+H[i]+L[i]+C[i])/4;
   hao[i]=i===0?O[i]:(hao[i-1]+hac[i-1])/2;
@@ -224,10 +227,14 @@ function exitTs(rows,e){
  }
  return rows[rows.length-1][0]+300;
 }
-/* Exact form: DEEP8 (stoch-cross leg + squeeze-break leg, BBNE on stoch leg,
-   VOTE_STRONG>=3, DI_DIR, DEEPVOTE>=8) union SAR-flip leg (0.01/0.10, BBNE,
-   D1+H4+H1 SAR agree). London 07-11 UTC, ADX>=20, stop 0.40*prev-day range
-   accepted $1.50-$5 at 0.01, $1.25 staged lock-ride, same-day. */
+/* Merged form POCVOTE_REJ_VOLLATE (research_strongmerge_20261218):
+   stoch-cross + squeeze-break legs (BBNE on stoch leg, VOTE_STRONG>=3,
+   DI_DIR, DEEPVOTE+LOC_POC>=8) union SAR-flip leg (0.01/0.10, BBNE,
+   D1+H4+H1 SAR agree) union POC-rejection leg; volume-rising guard only
+   09-11 UTC on every leg. London 07-11 UTC, ADX>=20, stop 0.40*prev-day
+   range accepted $1.50-$5 at 0.01, $1.25 staged lock-ride, same-day.
+   Tested: ربح 7.05، خسارة 2.95 من 10 @1.044/day [2025: 7.14 @1.113],
+   winners $1.25/$1.25/$12.94, six majors; other 22 pairs same rules. */
 function entries(pair,rows){
  var n=rows.length,O=[],H=[],L=[],C=[],i;
  rows.forEach(function(r){O.push(r[1]);H.push(r[2]);L.push(r[3]);C.push(r[4])});
@@ -240,7 +247,10 @@ function entries(pair,rows){
    h:Math.max.apply(null,idx.map(function(x){return H[x]})),
    l:Math.min.apply(null,idx.map(function(x){return L[x]}))}});
  var dateIdx={};dates.forEach(function(d,k){dateIdx[d]=k});
- var adx=adxSeries(H,L,C),bb=bbSeries(C,20,2.0,rows);
+ var adx=adxSeries(H,L,C),bb=bbSeries(C,20,2.0,rows),atr=atrSeries(H,L,C);
+ var dayVwap={};dates.forEach(function(d){var idx=days[d],s=0;
+  idx.forEach(function(k){s+=(H[k]+L[k]+C[k])/3});
+  dayVwap[d]=idx.length?s/idx.length:null});
  var rh=rollExtreme(H,25,true),rl=rollExtreme(L,25,false);
  var kraw=C.map(function(c,idx){return rh[idx]>rl[idx]?100*(c-rl[idx])/(rh[idx]-rl[idx]):50});
  var stochK=wma(kraw,8),stochD=wma(stochK,3);
@@ -307,6 +317,19 @@ function entries(pair,rows){
   f.DEEPVOTE=deep.filter(Boolean).length;
   f.SAR_GEN=["D1","H4","H1"].every(function(nm){
    var j=dirs[nm].j;return j>=0&&tf[nm].sarDir[j]===s});
+  /* POC location (13th deep vote): close within 1xATR14 of prev-day VWAP
+     (POC proxy; app candles carry no volume, equal-weight typical price). */
+  f.LOC_POC=false;
+  if(diIdx>=1){var pv0=dayVwap[dates[diIdx-1]];
+   if(pv0!==null&&atr[idx]>0)f.LOC_POC=Math.abs(C[idx]-pv0)<atr[idx]}
+  /* Late volume guard: volume rising required only 09-11 UTC. App candles
+     carry no tick volume; use volume if the bridge sends a 5th field, else
+     bar-range rising as labelled proxy. */
+  var hrE=new Date(e.ts*1000).getUTCHours(),volRise=false;
+  if(idx>=1){var vNow=rows[idx][5],vPrev=rows[idx-1][5];
+   volRise=(vNow!==undefined&&vPrev!==undefined)?vNow>vPrev
+     :(H[idx]-L[idx])>(H[idx-1]-L[idx-1])}
+  f.VOL_LATE=hrE<9||volRise;
   e.flags=f;return e;
  }
  function htfQ(ts,s){var k=Math.floor((ts+300)/900)-1;
@@ -332,7 +355,8 @@ function entries(pair,rows){
   });
  }
  leg1=leg1.map(annotate).filter(function(e){
-  return e.flags.BBNE&&e.flags.VOTE_STRONG>=3&&e.flags.DI_DIR&&e.flags.DEEPVOTE>=8});
+  return e.flags.BBNE&&e.flags.VOTE_STRONG>=3&&e.flags.DI_DIR
+   &&e.flags.DEEPVOTE+(e.flags.LOC_POC?1:0)>=8&&e.flags.VOL_LATE});
  /* leg 2: Bollinger squeeze break, London, ADX>=20 */
  var leg2=[];
  for(var di2=1;di2<dates.length;di2++){
@@ -353,7 +377,8 @@ function entries(pair,rows){
   });
  }
  leg2=leg2.map(annotate).filter(function(e){
-  return e.flags.VOTE_STRONG>=3&&e.flags.DI_DIR&&e.flags.DEEPVOTE>=8});
+  return e.flags.VOTE_STRONG>=3&&e.flags.DI_DIR
+   &&e.flags.DEEPVOTE+(e.flags.LOC_POC?1:0)>=8&&e.flags.VOL_LATE});
  /* leg 3: Parabolic SAR flip (0.01,0.10) + BB not extreme + general direction */
  var leg3=[];
  for(var di3=1;di3<dates.length;di3++){
@@ -372,12 +397,12 @@ function entries(pair,rows){
   });
  }
  leg3=leg3.map(annotate).filter(function(e){
-  return e.flags.BBNE&&e.flags.SAR_GEN});
+  return e.flags.BBNE&&e.flags.SAR_GEN&&e.flags.VOL_LATE});
  /* leg 4 (second mechanism): POC rejection — M5 bar touches prev-day VWAP
     (POC proxy; app candles carry no volume, so equal-weight typical price),
     closes away from it with body in direction, BB not extreme, general
     direction D1+H4+H1 SAR agree. London, ADX>=20, first/dir/day/pair.
-    Tested union: ربح 7.02 @1.193 [2025: 7.06 @1.260] $1.25 lock-ride. */
+    Part of merged union above. */
  var leg4=[];
  for(var di4=1;di4<dates.length;di4++){
   var pdr4=prevRange(di4);if(pdr4<=0)continue;
@@ -397,7 +422,7 @@ function entries(pair,rows){
   });
  }
  leg4=leg4.map(annotate).filter(function(e){
-  return e.flags.BBNE&&e.flags.SAR_GEN});
+  return e.flags.BBNE&&e.flags.SAR_GEN&&e.flags.VOL_LATE});
  /* union: stop $1.50-$5 filter, dedupe pair/sign/day, occupancy by exit */
  function mergeLegs(legs){
   var kept=[];
@@ -458,11 +483,11 @@ function scan(){
 function parseCandles(text){
  var lines=text.trim().split("\n"),rows=[];
  lines.forEach(function(l){var a=l.split(",").map(Number);
-  if(a.length===4&&a.every(function(x){return x>0}))rows.push(a)});
+  if((a.length===4||a.length===5)&&a.slice(0,4).every(function(x){return x>0}))rows.push(a)});
  if(rows.length<60)return null;
  rows=rows.slice(0,-1);
  var now=Math.floor(Date.now()/1000),last=Math.floor(now/300)*300-300;
- return rows.map(function(a,i){return [last-(rows.length-1-i)*300,a[0],a[1],a[2],a[3]]});
+ return rows.map(function(a,i){var r=[last-(rows.length-1-i)*300,a[0],a[1],a[2],a[3]];if(a.length===5)r.push(a[4]);return r});
 }
 window.ScalpRobotSetCandles5=function(key,text){
  var rows=parseCandles(text);if(rows){candles[key]=rows;scan()}};
