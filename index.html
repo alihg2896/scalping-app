@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="app-version" content="2026-12-18-v68" />
+<meta name="app-version" content="2026-12-18-v69" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إشارات التداول السريع</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -118,7 +118,7 @@ button.exec{background:linear-gradient(180deg,#db2777,#9d174d);color:#fff;border
 <p class="muted" id="ver"></p>
 </main>
 <script>
-(function(){try{var cur="2026-12-18-v68";
+(function(){try{var cur="2026-12-18-v69";
 function vn(v){return v.replace(/\D/g,"")}
 function chk(){fetch(location.href.split("?")[0]+"?v="+Date.now(),{cache:"no-store"})
 .then(function(r){return r.text()}).then(function(t){
@@ -130,7 +130,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(
 }catch(e){}})();
 </script>
 <script>
-var PAGE_VERSION="2026-12-18-v68";window.ScalpPageVersion=PAGE_VERSION;
+var PAGE_VERSION="2026-12-18-v69";window.ScalpPageVersion=PAGE_VERSION;
 var PAIRS=[["EURUSD","رئيسي"],["GBPUSD","رئيسي"],["USDJPY","رئيسي"],["AUDUSD","رئيسي"],["NZDUSD","رئيسي"],["USDCHF","رئيسي"],["USDCAD","رئيسي"],["EURGBP","ثانوي"],["EURJPY","ثانوي"],["EURAUD","ثانوي"],["EURNZD","ثانوي"],["EURCHF","ثانوي"],["EURCAD","ثانوي"],["GBPJPY","ثانوي"],["GBPAUD","ثانوي"],["GBPNZD","ثانوي"],["GBPCHF","ثانوي"],["GBPCAD","ثانوي"],["AUDJPY","ثانوي"],["AUDNZD","ثانوي"],["AUDCHF","ثانوي"],["AUDCAD","ثانوي"],["NZDJPY","ثانوي"],["NZDCHF","ثانوي"],["NZDCAD","ثانوي"],["CHFJPY","ثانوي"],["CADJPY","ثانوي"],["CADCHF","ثانوي"]].concat([["USDSEK","إضافي"],["USDNOK","إضافي"],["USDDKK","إضافي"],["USDPLN","إضافي"],["USDMXN","إضافي"],["USDZAR","إضافي"],["USDTRY","إضافي"],["USDSGD","إضافي"],["USDHKD","إضافي"],["EURSEK","إضافي"],["EURNOK","إضافي"],["EURPLN","إضافي"],["EURTRY","إضافي"],["EURSGD","إضافي"],["GBPSEK","إضافي"],["GBPSGD","إضافي"],["AUDSGD","إضافي"],["SGDJPY","إضافي"]]);
 var $=function(id){return document.getElementById(id)};
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
@@ -260,10 +260,10 @@ function sendTestSignal(){
 }
 $("bell").onclick=sendTestSignal;
 var _tsb=$("testSignalBtn");if(_tsb)_tsb.onclick=sendTestSignal;
-/* One-time test requested 2026-12-18: fire once when v68 first loads, not counted in record. */
+/* One-time test requested 2026-12-18: fire once when v69 first loads, not counted in record. */
 setTimeout(function(){try{
- if(localStorage.getItem("scalp68_test_sent")==="1")return;
- localStorage.setItem("scalp68_test_sent","1");
+ if(localStorage.getItem("scalp69_test_sent")==="1")return;
+ localStorage.setItem("scalp69_test_sent","1");
  sendTestSignal();
 }catch(e){}},8000);
 /* notification sound choices (in-page) */
