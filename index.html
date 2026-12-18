@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="app-version" content="2026-12-18-v54" />
+<meta name="app-version" content="2026-12-18-v55" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إشارات سكالبينغ للموبايل</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -38,26 +38,26 @@ input[type=range]{width:100%;margin-top:14px;accent-color:#4ade80}
 #ver{text-align:center}
 </style></head><body>
 <header><div><h1>إشارات سكالبينغ</h1><div class="sub">إشارة واضحة، دخول يدوي</div></div>
-<span id="robotState" class="pill ok">يشتغل ويراقب</span></header>
+<div style="display:flex;gap:10px;align-items:center"><button id="bellIcon" aria-label="الإشعارات" style="background:#121e38;border:1px solid #23365e;color:#eef2f8;border-radius:50%;width:48px;height:48px;font-size:22px">🔔</button><span id="robotState" class="pill ok">يشتغل ويراقب</span></div></header>
 <main>
 <section class="card hero"><h2>آخر إشارة</h2><div id="latest"><div class="empty">لا إشارة بعد.</div></div></section>
 <section class="card"><h2>الروبوت</h2>
 <div class="stats"><div class="stat"><b id="readyCount">—</b><span>زوج جاهز</span></div>
-<div class="stat"><b>28</b><span>زوج مراقب</span></div></div>
+<div class="stat"><b id="pairCount">—</b><span>زوج مراقب</span></div><div class="stat"><b id="todayCount">0</b><span>إشارة اليوم</span></div><div class="stat"><b id="openState">لا صفقة</b><span>حالة آخر إشارة</span></div></div>
 <p class="muted" id="meta">جارٍ تجهيز البيانات…</p>
 <button class="act" id="toggleBtn">إيقاف الروبوت</button></section>
-<section class="card"><h2>صوت الإشعار</h2>
+<section class="card" id="soundPanel" style="display:none"><h2>صوت الإشعار</h2>
 <div class="sounds" id="sounds"></div>
 <input type="range" id="vol" min="0" max="100" value="80">
 <button class="act" id="bell">تجربة الصوت والإشعار</button>
 <p class="muted">هذا صوت التطبيق من يكون مفتوح. صوت إشعار الهاتف نفسه من إعدادات الهاتف.</p></section>
-<section class="card"><h2>الأزواج</h2><div class="pairs" id="pairs"></div></section>
+<section class="card"><h2>الأزواج</h2><p class="muted">الرئيسية والثانوية مفحوصة جزئياً، والإضافية بنفس القواعد بدون فحص طويل.</p><div class="pairs" id="pairs"></div></section>
 <section class="card"><h2>سجل الإشارات</h2><div id="log"><div class="empty">لا إشارة بعد.</div></div></section>
 <p class="muted" id="ver"></p>
 </main>
 <script>
-var PAGE_VERSION="2026-12-18-v54";window.ScalpPageVersion=PAGE_VERSION;
-var PAIRS=[["EURUSD","رئيسي"],["GBPUSD","رئيسي"],["USDJPY","رئيسي"],["AUDUSD","رئيسي"],["NZDUSD","رئيسي"],["USDCHF","رئيسي"],["USDCAD","رئيسي"],["EURGBP","ثانوي"],["EURJPY","ثانوي"],["EURAUD","ثانوي"],["EURNZD","ثانوي"],["EURCHF","ثانوي"],["EURCAD","ثانوي"],["GBPJPY","ثانوي"],["GBPAUD","ثانوي"],["GBPNZD","ثانوي"],["GBPCHF","ثانوي"],["GBPCAD","ثانوي"],["AUDJPY","ثانوي"],["AUDNZD","ثانوي"],["AUDCHF","ثانوي"],["AUDCAD","ثانوي"],["NZDJPY","ثانوي"],["NZDCHF","ثانوي"],["NZDCAD","ثانوي"],["CHFJPY","ثانوي"],["CADJPY","ثانوي"],["CADCHF","ثانوي"]];
+var PAGE_VERSION="2026-12-18-v55";window.ScalpPageVersion=PAGE_VERSION;
+var PAIRS=[["EURUSD","رئيسي"],["GBPUSD","رئيسي"],["USDJPY","رئيسي"],["AUDUSD","رئيسي"],["NZDUSD","رئيسي"],["USDCHF","رئيسي"],["USDCAD","رئيسي"],["EURGBP","ثانوي"],["EURJPY","ثانوي"],["EURAUD","ثانوي"],["EURNZD","ثانوي"],["EURCHF","ثانوي"],["EURCAD","ثانوي"],["GBPJPY","ثانوي"],["GBPAUD","ثانوي"],["GBPNZD","ثانوي"],["GBPCHF","ثانوي"],["GBPCAD","ثانوي"],["AUDJPY","ثانوي"],["AUDNZD","ثانوي"],["AUDCHF","ثانوي"],["AUDCAD","ثانوي"],["NZDJPY","ثانوي"],["NZDCHF","ثانوي"],["NZDCAD","ثانوي"],["CHFJPY","ثانوي"],["CADJPY","ثانوي"],["CADCHF","ثانوي"]]+ [["USDSEK","إضافي"],["USDNOK","إضافي"],["USDDKK","إضافي"],["USDPLN","إضافي"],["USDMXN","إضافي"],["USDZAR","إضافي"],["USDTRY","إضافي"],["USDSGD","إضافي"],["USDHKD","إضافي"],["EURSEK","إضافي"],["EURNOK","إضافي"],["EURPLN","إضافي"],["EURTRY","إضافي"],["EURSGD","إضافي"],["GBPSEK","إضافي"],["GBPSGD","إضافي"],["AUDSGD","إضافي"],["SGDJPY","إضافي"]];
 var $=function(id){return document.getElementById(id)};
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
 var enabled=lsGet("scalp50_pairs",null)||lsGet("scalp49_pairs",{});
@@ -78,7 +78,7 @@ function syncBridge(){
 function renderPairs(){
  $("pairs").innerHTML=PAIRS.map(function(p){return '<div class="pair"><div><b>'+fmtPair(p[0])+'</b><small>'+p[1]+'</small></div><button class="sw '+(enabled[p[0]]?"on":"")+'" data-p="'+p[0]+'"></button></div>'}).join("");
  Array.prototype.forEach.call(document.querySelectorAll(".sw"),function(b){b.onclick=function(){enabled[b.dataset.p]=!enabled[b.dataset.p];localStorage.setItem("scalp50_pairs",JSON.stringify(enabled));renderPairs()}});
- syncBridge();
+ syncBridge();renderCounts();
 }
 function sigHtml(s){
  var buy=s.sign>0;
@@ -94,7 +94,14 @@ function sigHtml(s){
  +lockLine("قفل 3.25$",s.lock325)
  +'<p class="muted">من يوصل الربح دولار وربع حرّك الستوب لقفل الدولار وربع، وبعدها كل ما يصعد نص دولار ارفع القفل وياه وضل احجز وراه. أغلق نفس اليوم، ما تبات.</p></div>';
 }
-function renderLog(){
+function renderCounts(){
+ $("pairCount").textContent=PAIRS.filter(function(p){return enabled[p[0]]}).length;
+ var today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Baghdad"});
+ var n=signals.filter(function(s){return new Date(s.ts*1000).toLocaleDateString("en-CA",{timeZone:"Asia/Baghdad"})===today}).length;
+ $("todayCount").textContent=n;
+ $("openState").textContent=signals.length?fmtPair(signals[0].pair)+" "+(signals[0].sign>0?"شراء":"بيع"):"لا صفقة";
+}
+function renderLog(){renderCounts();
  if(signals.length){$("latest").innerHTML=sigHtml(signals[0]);
   $("log").innerHTML=signals.slice(0,30).map(sigHtml).join("");}
 }
@@ -103,6 +110,7 @@ function renderRobot(){
  $("robotState").className="pill "+(robotOn?"ok":"off");$("toggleBtn").className="act"+(robotOn?" stop":"");
  $("toggleBtn").textContent=robotOn?"إيقاف الروبوت":"تشغيل الروبوت";
 }
+$("bellIcon").onclick=function(){var el=$("soundPanel");el.style.display=el.style.display==="none"?"block":"none";if(el.style.display==="block")el.scrollIntoView({behavior:"smooth"})};
 $("toggleBtn").onclick=function(){robotOn=!robotOn;localStorage.setItem("scalp50_on",robotOn?"1":"0");renderRobot();syncBridge()};
 $("bell").onclick=function(){playSound();
  if(window.AndroidBridge&&AndroidBridge.signal){try{AndroidBridge.signal("إشارة اختبار","هذا إشعار اختبار من تطبيق إشارات سكالبينغ. مو صفقة، لا تنفذها.")}catch(e){}}
