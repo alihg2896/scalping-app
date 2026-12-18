@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="app-version" content="2026-12-18-v63" />
+<meta name="app-version" content="2026-12-18-v64" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إشارات التداول السريع</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -97,7 +97,7 @@ button.exec{background:linear-gradient(180deg,#db2777,#9d174d);color:#fff;border
 <div style="text-align:center;margin-top:10px"><span class="livebadge">مباشر — عقل المنظومة العصبية</span></div><div class="stage"><div class="beams"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="sphere-wrap"><div class="core"></div><div class="core-label">النواة العصبية</div></div>
 <div class="outcol"><div class="outnode"><small>مخرج الإشارة</small><b id="sigOut">لا صفقة</b><small id="sigOutAr">لا صفقة</small></div>
-<button class="exec" id="execBtn">تنفيذ الأمر<br><span style="font-size:11px;font-weight:600">نسخ الأمر — التنفيذ يدوي</span></button></div>
+<button class="exec" id="execBtn">تنفيذ الأمر<br><span style="font-size:11px;font-weight:600">نسخ الأمر — التنفيذ يدوي</span></button><button class="act" id="testSignalBtn" style="margin-top:8px">اختبار إشارة</button></div>
 </div>
 <canvas id="wave" width="700" height="64"></canvas>
 </section>
@@ -111,14 +111,14 @@ button.exec{background:linear-gradient(180deg,#db2777,#9d174d);color:#fff;border
 <section class="card" id="soundPanel" style="display:none"><h2>صوت الإشعار</h2>
 <div class="sounds" id="sounds"></div>
 <input type="range" id="vol" min="0" max="100" value="80">
-<button class="act" id="bell">اختبار الصوت والإشعار</button>
+<button class="act" id="bell">اختبار إشارة</button>
 <p class="muted">يعمل الصوت داخل التطبيق أثناء فتحه.</p></section>
 <section class="card"><h2>الأزواج (46)</h2><p class="muted">تعمل جميع الأزواج بالقواعد نفسها.</p><div class="pairs" id="pairs"><div class="pair"><div><b><span class="dot"></span>EUR/USD</b><small>رئيسي — بانتظار البيانات</small></div><button class="sw on" data-p="EURUSD"></button></div><div class="pair"><div><b><span class="dot"></span>GBP/USD</b><small>رئيسي — بانتظار البيانات</small></div><button class="sw on" data-p="GBPUSD"></button></div><div class="pair"><div><b><span class="dot"></span>USD/JPY</b><small>رئيسي — بانتظار البيانات</small></div><button class="sw on" data-p="USDJPY"></button></div><div class="pair"><div><b><span class="dot"></span>AUD/USD</b><small>رئيسي — بانتظار البيانات</small></div><button class="sw on" data-p="AUDUSD"></button></div><div class="pair"><div><b><span class="dot"></span>NZD/USD</b><small>رئيسي — بانتظار البيانات</small></div><button class="sw on" data-p="NZDUSD"></button></div><div class="pair"><div><b><span class="dot"></span>USD/CHF</b><small>رئيسي — بانتظار البيانات</small></div><button class="sw on" data-p="USDCHF"></button></div><div class="pair"><div><b><span class="dot"></span>USD/CAD</b><small>رئيسي — بانتظار البيانات</small></div><button class="sw on" data-p="USDCAD"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/GBP</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="EURGBP"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/JPY</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="EURJPY"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/AUD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="EURAUD"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/NZD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="EURNZD"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/CHF</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="EURCHF"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/CAD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="EURCAD"></button></div><div class="pair"><div><b><span class="dot"></span>GBP/JPY</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="GBPJPY"></button></div><div class="pair"><div><b><span class="dot"></span>GBP/AUD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="GBPAUD"></button></div><div class="pair"><div><b><span class="dot"></span>GBP/NZD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="GBPNZD"></button></div><div class="pair"><div><b><span class="dot"></span>GBP/CHF</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="GBPCHF"></button></div><div class="pair"><div><b><span class="dot"></span>GBP/CAD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="GBPCAD"></button></div><div class="pair"><div><b><span class="dot"></span>AUD/JPY</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="AUDJPY"></button></div><div class="pair"><div><b><span class="dot"></span>AUD/NZD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="AUDNZD"></button></div><div class="pair"><div><b><span class="dot"></span>AUD/CHF</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="AUDCHF"></button></div><div class="pair"><div><b><span class="dot"></span>AUD/CAD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="AUDCAD"></button></div><div class="pair"><div><b><span class="dot"></span>NZD/JPY</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="NZDJPY"></button></div><div class="pair"><div><b><span class="dot"></span>NZD/CHF</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="NZDCHF"></button></div><div class="pair"><div><b><span class="dot"></span>NZD/CAD</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="NZDCAD"></button></div><div class="pair"><div><b><span class="dot"></span>CHF/JPY</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="CHFJPY"></button></div><div class="pair"><div><b><span class="dot"></span>CAD/JPY</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="CADJPY"></button></div><div class="pair"><div><b><span class="dot"></span>CAD/CHF</b><small>ثانوي — بانتظار البيانات</small></div><button class="sw on" data-p="CADCHF"></button></div><div class="pair"><div><b><span class="dot"></span>USD/SEK</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDSEK"></button></div><div class="pair"><div><b><span class="dot"></span>USD/NOK</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDNOK"></button></div><div class="pair"><div><b><span class="dot"></span>USD/DKK</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDDKK"></button></div><div class="pair"><div><b><span class="dot"></span>USD/PLN</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDPLN"></button></div><div class="pair"><div><b><span class="dot"></span>USD/MXN</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDMXN"></button></div><div class="pair"><div><b><span class="dot"></span>USD/ZAR</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDZAR"></button></div><div class="pair"><div><b><span class="dot"></span>USD/TRY</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDTRY"></button></div><div class="pair"><div><b><span class="dot"></span>USD/SGD</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDSGD"></button></div><div class="pair"><div><b><span class="dot"></span>USD/HKD</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="USDHKD"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/SEK</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="EURSEK"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/NOK</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="EURNOK"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/PLN</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="EURPLN"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/TRY</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="EURTRY"></button></div><div class="pair"><div><b><span class="dot"></span>EUR/SGD</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="EURSGD"></button></div><div class="pair"><div><b><span class="dot"></span>GBP/SEK</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="GBPSEK"></button></div><div class="pair"><div><b><span class="dot"></span>GBP/SGD</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="GBPSGD"></button></div><div class="pair"><div><b><span class="dot"></span>AUD/SGD</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="AUDSGD"></button></div><div class="pair"><div><b><span class="dot"></span>SGD/JPY</b><small>إضافي — بانتظار البيانات</small></div><button class="sw on" data-p="SGDJPY"></button></div></div></section>
 <section class="card"><h2>سجل الإشارات</h2><div id="log"><div class="empty">لا إشارة بعد.</div></div></section>
 <p class="muted" id="ver"></p>
 </main>
 <script>
-(function(){try{var cur="2026-12-18-v63";
+(function(){try{var cur="2026-12-18-v64";
 function vn(v){return v.replace(/\D/g,"")}
 function chk(){fetch(location.href.split("?")[0]+"?v="+Date.now(),{cache:"no-store"})
 .then(function(r){return r.text()}).then(function(t){
@@ -130,7 +130,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(
 }catch(e){}})();
 </script>
 <script>
-var PAGE_VERSION="2026-12-18-v63";window.ScalpPageVersion=PAGE_VERSION;
+var PAGE_VERSION="2026-12-18-v64";window.ScalpPageVersion=PAGE_VERSION;
 var PAIRS=[["EURUSD","رئيسي"],["GBPUSD","رئيسي"],["USDJPY","رئيسي"],["AUDUSD","رئيسي"],["NZDUSD","رئيسي"],["USDCHF","رئيسي"],["USDCAD","رئيسي"],["EURGBP","ثانوي"],["EURJPY","ثانوي"],["EURAUD","ثانوي"],["EURNZD","ثانوي"],["EURCHF","ثانوي"],["EURCAD","ثانوي"],["GBPJPY","ثانوي"],["GBPAUD","ثانوي"],["GBPNZD","ثانوي"],["GBPCHF","ثانوي"],["GBPCAD","ثانوي"],["AUDJPY","ثانوي"],["AUDNZD","ثانوي"],["AUDCHF","ثانوي"],["AUDCAD","ثانوي"],["NZDJPY","ثانوي"],["NZDCHF","ثانوي"],["NZDCAD","ثانوي"],["CHFJPY","ثانوي"],["CADJPY","ثانوي"],["CADCHF","ثانوي"]].concat([["USDSEK","إضافي"],["USDNOK","إضافي"],["USDDKK","إضافي"],["USDPLN","إضافي"],["USDMXN","إضافي"],["USDZAR","إضافي"],["USDTRY","إضافي"],["USDSGD","إضافي"],["USDHKD","إضافي"],["EURSEK","إضافي"],["EURNOK","إضافي"],["EURPLN","إضافي"],["EURTRY","إضافي"],["EURSGD","إضافي"],["GBPSEK","إضافي"],["GBPSGD","إضافي"],["AUDSGD","إضافي"],["SGDJPY","إضافي"]]);
 var $=function(id){return document.getElementById(id)};
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
@@ -251,10 +251,21 @@ function renderRobot(){
 }
 $("bellIcon").onclick=function(){var el=$("soundPanel");el.style.display=el.style.display==="none"?"block":"none";if(el.style.display==="block")el.scrollIntoView({behavior:"smooth"})};
 $("toggleBtn").onclick=function(){robotOn=!robotOn;localStorage.setItem("scalp50_on",robotOn?"1":"0");renderRobot();syncBridge()};
-$("bell").onclick=function(){playSound();
- if(window.AndroidBridge&&AndroidBridge.signal){try{AndroidBridge.signal("اختبار الإشعار","هذا اختبار فقط، وليس صفقة.")}catch(e){}}
- else if("Notification" in window){Notification.requestPermission().then(function(p){if(p==="granted")new Notification("اختبار الإشعار",{body:"هذا اختبار فقط، وليس صفقة."})})}
-};
+function sendTestSignal(){
+ try{playSound()}catch(e){}
+ var title="اختبار إشارة — EUR/USD — شراء";
+ var body="هذا اختبار فقط، لا تدخل الصفقة. | سعر الدخول 1.08500 | وقف الخسارة 1.08350 | الهدف الأول: حجز الربح عند 1.08625";
+ if(window.AndroidBridge&&AndroidBridge.signal){try{AndroidBridge.signal(title,body)}catch(e){}}
+ else if("Notification" in window){Notification.requestPermission().then(function(p){if(p==="granted")new Notification(title,{body:body})})}
+}
+$("bell").onclick=sendTestSignal;
+var _tsb=$("testSignalBtn");if(_tsb)_tsb.onclick=sendTestSignal;
+/* One-time test requested 2026-12-18: fire once when v64 first loads, not counted in record. */
+setTimeout(function(){try{
+ if(localStorage.getItem("scalp64_test_sent")==="1")return;
+ localStorage.setItem("scalp64_test_sent","1");
+ sendTestSignal();
+}catch(e){}},2500);
 /* notification sound choices (in-page) */
 var SOUNDS=[["bell","جرس"],["beep","صفارة"],["soft","هادئ"],["none","بلا صوت"]];
 var soundChoice=localStorage.getItem("scalp54_sound")||"bell";
