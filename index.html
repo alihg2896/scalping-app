@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="app-version" content="2026-12-18-v55" />
+<meta name="app-version" content="2026-12-18-v56" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إشارات سكالبينغ للموبايل</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -36,11 +36,19 @@ button.act.stop{background:#334155}
 .snd.sel{border-color:#4ade80;color:#4ade80;background:#0f2a1a}
 input[type=range]{width:100%;margin-top:14px;accent-color:#4ade80}
 #ver{text-align:center}
+.guards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.guard{background:#0a1326;border:1px solid #23365e;border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.guard b{font-size:15px}.ok2{color:#4ade80;font-weight:800}.wait{color:#fbbf24;font-weight:800}
+button.copy{background:#1d4ed8;color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:800;width:100%;margin-top:12px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#64748b;margin-inline-end:6px}
+.dot.ready{background:#4ade80}.win{color:#4ade80}.loss{color:#f87171}
 </style></head><body>
 <header><div><h1>إشارات سكالبينغ</h1><div class="sub">إشارة واضحة، دخول يدوي</div></div>
 <div style="display:flex;gap:10px;align-items:center"><button id="bellIcon" aria-label="الإشعارات" style="background:#121e38;border:1px solid #23365e;color:#eef2f8;border-radius:50%;width:48px;height:48px;font-size:22px">🔔</button><span id="robotState" class="pill ok">يشتغل ويراقب</span></div></header>
 <main>
 <section class="card hero"><h2>آخر إشارة</h2><div id="latest"><div class="empty">لا إشارة بعد.</div></div></section>
+<section class="card"><h2>الحراس</h2><div class="guards" id="guards"></div><p class="muted" id="guardNote">حالة حراس آخر إشارة.</p></section>
+<section class="card"><h2>سجل اليوم</h2><div class="stats"><div class="stat"><b id="todayWin" class="win">0</b><span>ربح اليوم</span></div><div class="stat"><b id="todayLoss" class="loss">0</b><span>خسارة اليوم</span></div><div class="stat"><b id="todayOpen">0</b><span>مفتوحة</span></div><div class="stat"><b id="liveStatus">—</b><span>حالة المفتوحة الآن</span></div></div></section>
 <section class="card"><h2>الروبوت</h2>
 <div class="stats"><div class="stat"><b id="readyCount">—</b><span>زوج جاهز</span></div>
 <div class="stat"><b id="pairCount">—</b><span>زوج مراقب</span></div><div class="stat"><b id="todayCount">0</b><span>إشارة اليوم</span></div><div class="stat"><b id="openState">لا صفقة</b><span>حالة آخر إشارة</span></div></div>
@@ -56,8 +64,8 @@ input[type=range]{width:100%;margin-top:14px;accent-color:#4ade80}
 <p class="muted" id="ver"></p>
 </main>
 <script>
-var PAGE_VERSION="2026-12-18-v55";window.ScalpPageVersion=PAGE_VERSION;
-var PAIRS=[["EURUSD","رئيسي"],["GBPUSD","رئيسي"],["USDJPY","رئيسي"],["AUDUSD","رئيسي"],["NZDUSD","رئيسي"],["USDCHF","رئيسي"],["USDCAD","رئيسي"],["EURGBP","ثانوي"],["EURJPY","ثانوي"],["EURAUD","ثانوي"],["EURNZD","ثانوي"],["EURCHF","ثانوي"],["EURCAD","ثانوي"],["GBPJPY","ثانوي"],["GBPAUD","ثانوي"],["GBPNZD","ثانوي"],["GBPCHF","ثانوي"],["GBPCAD","ثانوي"],["AUDJPY","ثانوي"],["AUDNZD","ثانوي"],["AUDCHF","ثانوي"],["AUDCAD","ثانوي"],["NZDJPY","ثانوي"],["NZDCHF","ثانوي"],["NZDCAD","ثانوي"],["CHFJPY","ثانوي"],["CADJPY","ثانوي"],["CADCHF","ثانوي"]]+ [["USDSEK","إضافي"],["USDNOK","إضافي"],["USDDKK","إضافي"],["USDPLN","إضافي"],["USDMXN","إضافي"],["USDZAR","إضافي"],["USDTRY","إضافي"],["USDSGD","إضافي"],["USDHKD","إضافي"],["EURSEK","إضافي"],["EURNOK","إضافي"],["EURPLN","إضافي"],["EURTRY","إضافي"],["EURSGD","إضافي"],["GBPSEK","إضافي"],["GBPSGD","إضافي"],["AUDSGD","إضافي"],["SGDJPY","إضافي"]];
+var PAGE_VERSION="2026-12-18-v56";window.ScalpPageVersion=PAGE_VERSION;
+var PAIRS=[["EURUSD","رئيسي"],["GBPUSD","رئيسي"],["USDJPY","رئيسي"],["AUDUSD","رئيسي"],["NZDUSD","رئيسي"],["USDCHF","رئيسي"],["USDCAD","رئيسي"],["EURGBP","ثانوي"],["EURJPY","ثانوي"],["EURAUD","ثانوي"],["EURNZD","ثانوي"],["EURCHF","ثانوي"],["EURCAD","ثانوي"],["GBPJPY","ثانوي"],["GBPAUD","ثانوي"],["GBPNZD","ثانوي"],["GBPCHF","ثانوي"],["GBPCAD","ثانوي"],["AUDJPY","ثانوي"],["AUDNZD","ثانوي"],["AUDCHF","ثانوي"],["AUDCAD","ثانوي"],["NZDJPY","ثانوي"],["NZDCHF","ثانوي"],["NZDCAD","ثانوي"],["CHFJPY","ثانوي"],["CADJPY","ثانوي"],["CADCHF","ثانوي"]].concat([["USDSEK","إضافي"],["USDNOK","إضافي"],["USDDKK","إضافي"],["USDPLN","إضافي"],["USDMXN","إضافي"],["USDZAR","إضافي"],["USDTRY","إضافي"],["USDSGD","إضافي"],["USDHKD","إضافي"],["EURSEK","إضافي"],["EURNOK","إضافي"],["EURPLN","إضافي"],["EURTRY","إضافي"],["EURSGD","إضافي"],["GBPSEK","إضافي"],["GBPSGD","إضافي"],["AUDSGD","إضافي"],["SGDJPY","إضافي"]]);
 var $=function(id){return document.getElementById(id)};
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
 var enabled=lsGet("scalp50_pairs",null)||lsGet("scalp49_pairs",{});
@@ -76,11 +84,11 @@ function syncBridge(){
  }
 }
 function renderPairs(){
- $("pairs").innerHTML=PAIRS.map(function(p){return '<div class="pair"><div><b>'+fmtPair(p[0])+'</b><small>'+p[1]+'</small></div><button class="sw '+(enabled[p[0]]?"on":"")+'" data-p="'+p[0]+'"></button></div>'}).join("");
+ $("pairs").innerHTML=PAIRS.map(function(p){var ready=candles[p[0]]&&candles[p[0]].length>=60;return '<div class="pair"><div><b><span class="dot '+(ready?'ready':'')+'"></span>'+fmtPair(p[0])+'</b><small>'+p[1]+' — '+(ready?'جاهز':'ينتظر بيانات')+'</small></div><button class="sw '+(enabled[p[0]]?"on":"")+'" data-p="'+p[0]+'"></button></div>'}).join("");
  Array.prototype.forEach.call(document.querySelectorAll(".sw"),function(b){b.onclick=function(){enabled[b.dataset.p]=!enabled[b.dataset.p];localStorage.setItem("scalp50_pairs",JSON.stringify(enabled));renderPairs()}});
  syncBridge();renderCounts();
 }
-function sigHtml(s){
+function sigHtml(s,idx){
  var buy=s.sign>0;
  function lockLine(label,v){return v?'<div class="line"><span>'+label+'</span><b>'+fmtPx(s.pair,v)+'</b></div>':""}
  return '<div class="sig"><h3 class="'+(buy?"buy":"sell")+'">'+fmtPair(s.pair)+" — "+(buy?"شراء":"بيع")+'</h3>'
@@ -92,6 +100,8 @@ function sigHtml(s){
  +lockLine("قفل 2.25$",s.lock225)
  +lockLine("قفل 2.75$",s.lock275)
  +lockLine("قفل 3.25$",s.lock325)
+ +(s.status?'<div class="line"><span>الحالة</span><b class="'+(s.status==='ربح'?'win':s.status==='خسارة'?'loss':'')+'">'+s.status+'</b></div>':'')
+ +'<button class="copy" data-copy="'+(idx||0)+'">نسخ الإشارة</button>'
  +'<p class="muted">من يوصل الربح دولار وربع حرّك الستوب لقفل الدولار وربع، وبعدها كل ما يصعد نص دولار ارفع القفل وياه وضل احجز وراه. أغلق نفس اليوم، ما تبات.</p></div>';
 }
 function renderCounts(){
@@ -101,9 +111,42 @@ function renderCounts(){
  $("todayCount").textContent=n;
  $("openState").textContent=signals.length?fmtPair(signals[0].pair)+" "+(signals[0].sign>0?"شراء":"بيع"):"لا صفقة";
 }
-function renderLog(){renderCounts();
- if(signals.length){$("latest").innerHTML=sigHtml(signals[0]);
-  $("log").innerHTML=signals.slice(0,30).map(sigHtml).join("");}
+function guardHtml(name,ok){return '<div class="guard"><b>'+name+'</b><span class="'+(ok===null?'wait':ok?'ok2':'loss')+'">'+(ok===null?'ينتظر':ok?'يمر':'يمنع')+'</span></div>'}
+function renderGuards(){
+ var s=signals[0],g=s&&s.guards?s.guards:null;
+ $("guards").innerHTML=guardHtml("الاتجاه العام",g?g.gen:null)+guardHtml("بولينجر مو متطرف",g?g.bbne:null)
+  +guardHtml("نقطة التحكم",g?g.poc:null)+guardHtml("حارس الحجم",g?g.vol:null);
+ $("guardNote").textContent=s?("حراس آخر إشارة: "+fmtPair(s.pair)):"لا إشارة بعد، الحراس ينتظرون.";
+}
+function renderToday(){
+ var today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Baghdad"});
+ var w=0,l=0,o=0;
+ signals.forEach(function(s){
+  if(new Date(s.ts*1000).toLocaleDateString("en-CA",{timeZone:"Asia/Baghdad"})!==today)return;
+  if(s.status==="ربح")w++;else if(s.status==="خسارة")l++;else o++;});
+ $("todayWin").textContent=w;$("todayLoss").textContent=l;$("todayOpen").textContent=o;
+ var open=null;
+ for(var i=0;i<signals.length;i++){if(!signals[i].status){open=signals[i];break}}
+ if(open&&candles[open.pair]&&candles[open.pair].length){
+  var rows=candles[open.pair],cur=rows[rows.length-1][4];
+  var profit=(cur-open.px)*open.sign*usdPer(open.pair,open.px);
+  $("liveStatus").textContent=fmtPair(open.pair)+" "+(profit>=0?"+":"")+profit.toFixed(2)+"$";
+ }else $("liveStatus").textContent=open?fmtPair(open.pair)+" مفتوحة":"لا مفتوحة";
+}
+function bindCopy(){
+ Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"),function(b){
+  b.onclick=function(){var s=signals[parseInt(b.dataset.copy,10)];if(!s)return;
+   var txt=fmtPair(s.pair)+" — "+(s.sign>0?"شراء":"بيع")+"\nالدخول "+fmtPx(s.pair,s.px)
+    +"\nالستوب "+fmtPx(s.pair,s.sl)+"\nقفل دولار وربع "+fmtPx(s.pair,s.lock125);
+   function done(){b.textContent="اننسخت ✓";setTimeout(function(){b.textContent="نسخ الإشارة"},1500)}
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(done);
+   else{var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done()}}});
+}
+function renderLog(){renderCounts();renderGuards();renderToday();
+ if(signals.length){$("latest").innerHTML=sigHtml(signals[0],0);
+  $("log").innerHTML=signals.slice(0,30).map(function(s,i){return sigHtml(s,i)}).join("");}
+ bindCopy();
 }
 function renderRobot(){
  $("robotState").textContent=robotOn?"يشتغل ويراقب":"متوقف";
@@ -498,6 +541,34 @@ function entries(pair,rows){
  return mergeLegs([leg1,leg2,leg3,leg4]);
 }
 window.ScalpEntries=entries;
+function settleSignals(){
+ var changed=false;
+ signals.forEach(function(s){
+  if(s.status)return;
+  var rows=candles[s.pair];if(!rows)return;
+  var i=-1;for(var k=0;k<rows.length;k++)if(rows[k][0]===s.ts){i=k;break}
+  if(i<0)return;
+  var up=usdPer(s.pair,s.px),sdUsd=s.sd*up,armed=false,peak=0;
+  var day=new Date(s.ts*1000).toISOString().slice(0,10);
+  for(var j=i+1;j<rows.length;j++){
+   if(new Date(rows[j][0]*1000).toISOString().slice(0,10)!==day){
+    s.status=armed?"ربح":"خسارة";changed=true;return}
+   var fav=(s.sign>0?(rows[j][2]-s.px):(s.px-rows[j][3]))*up;
+   var adv=(s.sign>0?(rows[j][3]-s.px):(s.px-rows[j][2]))*up;
+   if(!armed){
+    if(adv<=-sdUsd+1e-9){s.status="خسارة";changed=true;return}
+    if(fav>=1.25-1e-9){armed=true;peak=fav;
+     if((rows[j][4]-s.px)*s.sign*up<1.25){s.status="ربح";changed=true;return}}
+    continue}
+   var stages=[1.25,1.75,2.25,2.75,3.25],fl=1.25;
+   stages.forEach(function(x){if(peak>=x-1e-9)fl=Math.max(fl,x)});
+   var fstop=Math.max(fl,peak-(peak>=2.25-1e-9?0.35:0.50));
+   if(adv<=fstop+1e-9){s.status="ربح";changed=true;return}
+   peak=Math.max(peak,fav);
+  }
+ });
+ if(changed)localStorage.setItem("scalp50_log",JSON.stringify(signals));
+}
 function scan(){
  if(!robotOn)return;
  var ready=0,now=Math.floor(Date.now()/1000);
@@ -532,6 +603,7 @@ function scan(){
    else if("Notification" in window&&Notification.permission==="granted")new Notification(title,{body:body});
   });
  });
+ settleSignals();renderLog();renderPairs();
  $("readyCount").textContent=ready;$("meta").textContent="آخر فحص "+fmtTime(now);
 }
 function parseCandles(text){
